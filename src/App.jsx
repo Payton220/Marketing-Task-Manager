@@ -16,6 +16,9 @@ const TEXT2    = "#556559";
 const TEXT3    = "#8a978d";
 const ORANGE   = "#4a6b4f";
 const ORANGEHI = "#3d5a41";
+// Demo account (created in Supabase; see supabase/demo.sql). Safe to be public: it only sees sample data.
+const DEMO_EMAIL = "demo@example.com";
+const DEMO_PASSWORD = "HoluDemo!2026";
 
 const STATUS_COLORS = {
   "Not Started":{ bg:"#f3f5f3", text:"#7a887d", border:"#d3dbd5" },
@@ -75,7 +78,8 @@ function MA({onCancel,onSave,onDelete,saveLabel,isMobile}){
   );
 }
 
-function Avatar({name,color,size=28}){
+function Avatar({name,color:colorProp,size=28}){
+  const color=colorProp||MEMBER_COLORS[Array.from(name||"?").reduce((h,c)=>h+c.charCodeAt(0),0)%MEMBER_COLORS.length];
   const initials=(name||"?").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
   return <div style={{width:size,height:size,borderRadius:"50%",background:color+"22",border:`1px solid ${color}55`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:size*0.38,color,fontWeight:600,flexShrink:0,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>{initials}</div>;
 }
@@ -177,8 +181,8 @@ function PostPreview({post,images,members,onClose,onEdit,isMobile}){
   const creator=post.created_by?members.find(m=>m.id===post.created_by):null;
   const platform=post.platform||"Instagram";
   const pc=PLATFORM_COLORS[platform];
-  const handle=post.account_handle?(post.account_handle.startsWith("@")?post.account_handle:`@${post.account_handle}`):creator?`@${creator.name.toLowerCase().replace(/\s+/g,"_")}`:"@northwindstudio";
-  const displayName=post.account_handle?post.account_handle.replace(/^@/,""):creator?creator.name:"Northwind Studio";
+  const handle=post.account_handle?(post.account_handle.startsWith("@")?post.account_handle:`@${post.account_handle}`):creator?`@${creator.name.toLowerCase().replace(/\s+/g,"_")}`:"@northwindoutdoors";
+  const displayName=post.account_handle?post.account_handle.replace(/^@/,""):creator?creator.name:"Northwind Outdoors";
   const hasImages=images&&images.length>0;
   const imgEl=hasImages?<CarouselViewer images={images} style={{width:"100%"}} imgStyle={{aspectRatio:"1/1"}}/>:post.image_url?<img src={post.image_url} alt="" style={{width:"100%",aspectRatio:"1/1",objectFit:"cover",display:"block"}}/>:<div style={{width:"100%",aspectRatio:"1/1",background:"#1a1a1a",display:"flex",alignItems:"center",justifyContent:"center"}}><span style={{fontSize:32,opacity:0.2}}>🖼</span></div>;
 
@@ -191,7 +195,7 @@ function PostPreview({post,images,members,onClose,onEdit,isMobile}){
               {creator?<Avatar name={creator.name} color={creator.color} size={26}/>:<div style={{width:26,height:26,borderRadius:"50%",background:"#ddd"}}/>}
             </div>
           </div>
-          <div style={{flex:1}}><div style={{fontSize:13,fontWeight:600,color:"#000"}}>{displayName}</div><div style={{fontSize:11,color:"#666"}}>Northwind Studio</div></div>
+          <div style={{flex:1}}><div style={{fontSize:13,fontWeight:600,color:"#000"}}>{displayName}</div><div style={{fontSize:11,color:"#666"}}>Northwind Outdoors</div></div>
           <div style={{fontSize:20,color:"#000"}}>···</div>
         </div>
         {imgEl}
@@ -248,7 +252,7 @@ function PostPreview({post,images,members,onClose,onEdit,isMobile}){
       <div style={{background:"#fff",borderRadius:8,overflow:"hidden",maxWidth:400,width:"100%",fontFamily:"-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",boxShadow:"0 0 0 1px rgba(0,0,0,0.15)"}}>
         <div style={{display:"flex",alignItems:"flex-start",gap:10,padding:"12px 16px"}}>
           <div style={{width:48,height:48,borderRadius:"50%",overflow:"hidden",flexShrink:0}}>{creator?<Avatar name={creator.name} color={creator.color} size={48}/>:<div style={{width:48,height:48,borderRadius:"50%",background:"#ddd"}}/>}</div>
-          <div style={{flex:1}}><div style={{fontSize:14,fontWeight:600,color:"rgba(0,0,0,0.9)"}}>{displayName}</div><div style={{fontSize:12,color:"rgba(0,0,0,0.6)"}}>Creative Marketing Studio</div><div style={{fontSize:12,color:"rgba(0,0,0,0.6)"}}>2h · 🌐</div></div>
+          <div style={{flex:1}}><div style={{fontSize:14,fontWeight:600,color:"rgba(0,0,0,0.9)"}}>{displayName}</div><div style={{fontSize:12,color:"rgba(0,0,0,0.6)"}}>Outdoor Gear & Apparel</div><div style={{fontSize:12,color:"rgba(0,0,0,0.6)"}}>2h · 🌐</div></div>
         </div>
         <div style={{fontSize:14,color:"rgba(0,0,0,0.9)",padding:"0 16px 12px",lineHeight:1.6}}>{post.caption||""}</div>
         {imgEl}
@@ -610,6 +614,14 @@ function AuthScreen({onAuth}){
     if(member) onAuth(member);
     else setErr("Account found but no profile exists. Contact your admin.");
   };
+  const handleDemo=async()=>{
+    setLoading(true); setErr("");
+    const{data,error}=await supabase.auth.signInWithPassword({email:DEMO_EMAIL,password:DEMO_PASSWORD});
+    if(error){setLoading(false); setErr("The demo is unavailable right now. Please try again shortly."); return;}
+    const{data:member}=await supabase.from("members").select("*").eq("auth_user_id",data.user.id).single();
+    setLoading(false);
+    if(member) onAuth(member); else setErr("The demo is unavailable right now. Please try again shortly.");
+  };
 
   const handleSignup=async()=>{
     if(!email.trim()||!password||!name.trim()){setErr("Fill in all fields."); return;}
@@ -651,6 +663,8 @@ function AuthScreen({onAuth}){
           <FL>Password</FL>
           <input type="password" value={password} onChange={e=>setPassword(e.target.value)} onKeyDown={e=>{if(e.key==="Enter") handleLogin();}} placeholder="••••••••" style={{...inputStyle,marginBottom:20}}/>
           <OrangeBtn onClick={handleLogin} style={{width:"100%",padding:"13px 0",fontSize:15,marginBottom:14}}>{loading?"Signing in...":"Sign In"}</OrangeBtn>
+          <button onClick={handleDemo} style={{width:"100%",padding:"12px 0",fontSize:14,fontWeight:800,letterSpacing:"0.06em",textTransform:"uppercase",background:"transparent",color:"#4a6b4f",border:"2px solid #4a6b4f",borderRadius:8,cursor:"pointer",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",marginBottom:6}}>Try the demo</button>
+          <div style={{textAlign:"center",fontSize:11,color:TEXT3,marginBottom:16}}>No account needed. Explore with sample data.</div>
           <div style={{display:"flex",justifyContent:"space-between"}}>
             <button onClick={()=>{setMode("signup");setErr("");setMsg("");}} style={{background:"none",border:"none",color:ORANGE,fontSize:13,cursor:"pointer",padding:0,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Create account</button>
             <button onClick={()=>{setMode("forgot");setErr("");setMsg("");}} style={{background:"none",border:"none",color:TEXT3,fontSize:13,cursor:"pointer",padding:0,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Forgot password?</button>
@@ -731,8 +745,9 @@ function exportCalendarPDF(year,month,posts,postImagesMap,campaigns,calendarNote
 
   const getCover=(post)=>{
     const imgs=postImagesMap[post.id];
-    if(imgs&&imgs.length>0) return imgs[0].image_url||imgs[0].url||null;
-    return post.image_url||null;
+    const abs=(u)=>u&&u.startsWith("/")?window.location.origin+u:u;
+    if(imgs&&imgs.length>0) return abs(imgs[0].image_url||imgs[0].url||null);
+    return abs(post.image_url||null);
   };
 
   const dayStyles=`
@@ -854,6 +869,10 @@ function exportCalendarPDF(year,month,posts,postImagesMap,campaigns,calendarNote
 
 function MainApp({currentUser,setCurrentUser,onLogout}){
   const isMobile=useIsMobile();
+  const isDemo=currentUser.email===DEMO_EMAIL;
+  const [demoNotice,setDemoNotice]=useState("");
+  const [tipsOpen,setTipsOpen]=useState(false);
+  const [bannerHidden,setBannerHidden]=useState(false);
   const [tab,setTab]=useState("home");
   const [programs,setPrograms]=useState([]);
   const [campaigns,setCampaigns]=useState([]);
@@ -943,6 +962,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
   // ── Image upload ──────────────────────────────────────────────────────────
   const uploadImage=async(file)=>{
     if(!file||!file.type.startsWith("image/")) return null;
+    if(isDemo){ setDemoNotice("Uploads are turned off in the demo. Try the sample images already on the calendar."); setBannerHidden(false); return null; }
     const ext=file.name.split(".").pop();
     const path=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
     const{error}=await supabase.storage.from("post-images").upload(path,file,{contentType:file.type});
@@ -1231,6 +1251,26 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
           {isMobile&&<button onClick={()=>setMenuOpen(v=>!v)} style={{background:"none",border:"1px solid #4a6b4f",color:"#cfe0d2",borderRadius:2,padding:"5px 10px",cursor:"pointer",fontSize:18,lineHeight:1}}>☰</button>}
         </div>
       </div>
+
+      {isDemo&&!bannerHidden&&(
+        <div style={{background:"#e8eee9",borderBottom:`1px solid ${BORDER}`,padding:isMobile?"10px 16px":"10px 40px"}}>
+          <div style={{display:"flex",alignItems:"center",gap:12,flexWrap:"wrap"}}>
+            <div style={{fontSize:13,color:TEXT1,flex:1,minWidth:200}}><strong>You're in the Holu demo.</strong> {demoNotice||"Everything here is sample data. Click around and change anything; it resets every night."}</div>
+            <button onClick={()=>setTipsOpen(v=>!v)} style={{background:"#4a6b4f",color:"#fff",border:"none",borderRadius:6,padding:"6px 12px",fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>{tipsOpen?"Hide tips":"What to try"}</button>
+            <button onClick={()=>{setBannerHidden(true);setDemoNotice("");}} title="Dismiss" style={{background:"none",border:"none",color:TEXT2,fontSize:18,cursor:"pointer",lineHeight:1}}>×</button>
+          </div>
+          {tipsOpen&&(
+            <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"repeat(3,1fr)",gap:"6px 24px",marginTop:10,fontSize:12,color:TEXT2,lineHeight:1.5}}>
+              <div><strong style={{color:TEXT1}}>Home:</strong> your tasks, this week's posts and upcoming events at a glance.</div>
+              <div><strong style={{color:TEXT1}}>Calendar:</strong> drag a post to another day, switch to Week view, click Preview to see it as a real post.</div>
+              <div><strong style={{color:TEXT1}}>Export PDF:</strong> send the month's calendar to a stakeholder with images and captions.</div>
+              <div><strong style={{color:TEXT1}}>Events:</strong> month and week views, color-coded by type, with task due dates.</div>
+              <div><strong style={{color:TEXT1}}>Tasks:</strong> programs, campaigns and tasks. Open one to tick subtasks, then check the Complete tab.</div>
+              <div><strong style={{color:TEXT1}}>Team:</strong> click a teammate to see what they've finished and what's in progress.</div>
+            </div>
+          )}
+        </div>
+      )}
 
       {isMobile&&menuOpen&&(
         <div style={{position:"fixed",top:55,right:0,left:0,background:"#141815",borderBottom:"3px solid #4a6b4f",zIndex:19,padding:"8px 0"}}>
@@ -1831,7 +1871,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
               <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?20:22,marginBottom:4,color:TEXT1}}>Team Overview</div>
               <div style={{fontSize:12,color:TEXT3}}>{members.length} members · {tasks.length} tasks · {completedTasks.length} complete</div>
             </div>
-            {currentUser.role==="Admin"&&<OrangeBtn onClick={()=>setShowInvite(true)} style={{padding:"8px 16px",fontSize:13,whiteSpace:"nowrap"}}>+ Invite Member</OrangeBtn>}
+            {currentUser.role==="Admin"&&<div style={{display:"flex",gap:8,flexWrap:"wrap",justifyContent:"flex-end"}}><GhostBtn onClick={async()=>{ if(!window.confirm("Reset ALL data in this workspace back to the demo sample data?")) return; const{error}=await supabase.rpc("reset_demo_data"); if(error){ window.alert("Reset failed: "+error.message); return; } window.location.reload(); }} style={{padding:"8px 16px",fontSize:13,whiteSpace:"nowrap"}}>Reset demo data</GhostBtn><OrangeBtn onClick={()=>setShowInvite(true)} style={{padding:"8px 16px",fontSize:13,whiteSpace:"nowrap"}}>+ Invite Member</OrangeBtn></div>}
           </div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:8,marginBottom:24}}>
             {Object.entries(STATUS_COLORS).map(([s,c])=>{ const count=tasks.filter(t=>t.status===s).length; return <div key={s} style={{background:SURFACE,border:`1px solid ${c.border}`,borderRadius:8,padding:"12px 14px"}}><div style={{fontSize:10,color:c.text,textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:4,fontWeight:500}}>{s}</div><div style={{fontSize:24,fontWeight:500,color:c.text,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>{count}</div></div>; })}
