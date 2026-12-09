@@ -642,11 +642,10 @@ function AuthScreen({onAuth}){
         <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:20}}>
           <div style={{width:4,height:32,background:ORANGE,borderRadius:2}}/>
           <div>
-            <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?18:22,color:TEXT1,lineHeight:1.2}}>Sales & Marketing</div>
-            <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?18:22,color:ORANGE,lineHeight:1.2}}>Task Manager</div>
+            <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?18:22,color:TEXT1,lineHeight:1.2,fontWeight:800,letterSpacing:"0.12em"}}>HOLU <span style={{color:ORANGE}}>APP</span></div>
           </div>
         </div>
-        <div style={{fontSize:11,color:TEXT3,marginBottom:24,letterSpacing:"0.1em",textTransform:"uppercase"}}>Marketing Task Manager · Team Access</div>
+        <div style={{fontSize:11,color:TEXT3,marginBottom:24,letterSpacing:"0.1em",textTransform:"uppercase"}}>Team Access</div>
 
         {msg&&<div style={{fontSize:13,color:"#2f7d45",background:"#e1f1e588",border:"1px solid #b4d9bc",borderRadius:8,padding:"10px 14px",marginBottom:16}}>{msg}</div>}
         {err&&<div style={{fontSize:13,color:"#a85f14",background:"#fbf1cf88",border:"1px solid #e3c79c",borderRadius:8,padding:"10px 14px",marginBottom:16}}>{err}</div>}
@@ -832,8 +831,8 @@ function exportCalendarPDF(year,month,posts,postImagesMap,campaigns,calendarNote
         <div class="header-left">
           <div class="brand-bar"></div>
           <div>
-            <div class="brand-name">Northwind Studio</div>
-            <div class="brand-sub">Sales & Marketing · Content Calendar</div>
+            <div class="brand-name">HOLU APP</div>
+            <div class="brand-sub">Content Calendar</div>
           </div>
         </div>
         <div class="month-title">${monthName} ${year}</div>
@@ -1205,7 +1204,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
       <div style={{borderBottom:"3px solid #4a6b4f",padding:isMobile?"0 16px":"0 40px",display:"flex",alignItems:"center",justifyContent:"space-between",background:"#141815",position:"sticky",top:0,zIndex:20,height:52}}>
         <div style={{display:"flex",alignItems:"center",gap:8}}>
           <div style={{width:6,height:22,background:"#6b8f71"}}/>
-          <span style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?14:16,fontWeight:800,letterSpacing:"0.06em",textTransform:"uppercase",color:"#f2f5f2"}}>{isMobile?"Task Manager":<>Sales & Marketing <span style={{color:"#8aae91"}}>Task Manager</span></>}</span>
+          <span style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?14:16,fontWeight:800,letterSpacing:"0.06em",textTransform:"uppercase",color:"#f2f5f2"}}>Holu <span style={{color:"#8aae91"}}>App</span></span>
         </div>
         {!isMobile&&<div style={{display:"flex"}}>{tabs.map(([id,label])=><button key={id} onClick={()=>setTab(id)} style={{background:tab===id?"#4a6b4f":"transparent",border:"none",color:tab===id?"#fff":"#9fb0a3",padding:"0 20px",cursor:"pointer",fontSize:12,letterSpacing:"0.08em",textTransform:"uppercase",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:800,height:52}}>{id==="content"?"Content Calendar":id==="events"?"Events & Deadlines":label}</button>)}</div>}
         <div style={{display:"flex",alignItems:"center",gap:8}}>
