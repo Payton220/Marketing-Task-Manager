@@ -6,35 +6,35 @@ const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct
 const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const PLATFORM_COLORS = { Instagram:"#E1306C", Twitter:"#1DA1F2", Facebook:"#1877F2", LinkedIn:"#0A66C2", TikTok:"#69C9D0" };
 
-const BG       = "#0f1411";
-const SURFACE  = "#181e1a";
-const SURFACE2 = "#202823";
-const BORDER   = "#2b352e";
-const BORDER2  = "#384439";
-const TEXT1    = "#eaf0eb";
-const TEXT2    = "#9aa89d";
-const TEXT3    = "#667568";
-const ORANGE   = "#6b8f71";
-const ORANGEHI = "#8aae91";
+const BG       = "#f1f3f1";
+const SURFACE  = "#ffffff";
+const SURFACE2 = "#e8eee9";
+const BORDER   = "#d3dbd5";
+const BORDER2  = "#b8c5bb";
+const TEXT1    = "#1d2a20";
+const TEXT2    = "#556559";
+const TEXT3    = "#8a978d";
+const ORANGE   = "#4a6b4f";
+const ORANGEHI = "#3d5a41";
 
 const STATUS_COLORS = {
-  "Not Started":{ bg:"#181e1a", text:"#667568", border:"#2b352e" },
-  "In Progress": { bg:"#1e2028", text:"#6b8ccc", border:"#2a3050" },
-  "Review":      { bg:"#221a12", text:"#c47a30", border:"#3a2a18" },
-  "Complete":    { bg:"#121e15", text:"#4a9e60", border:"#1a3020" },
+  "Not Started":{ bg:"#f3f5f3", text:"#7a887d", border:"#d3dbd5" },
+  "In Progress": { bg:"#e4ecf8", text:"#4a74c0", border:"#bccde9" },
+  "Review":      { bg:"#fbefdd", text:"#a85f14", border:"#e3c79c" },
+  "Complete":    { bg:"#e2f2e6", text:"#2f7d45", border:"#b4d9bc" },
 };
 const PRIORITY_COLORS = {
-  Low:    { text:"#5a5d63", border:"#2e3033" },
-  Medium: { text:"#c47a30", border:"#3a2a18" },
-  High:   { text:"#c43030", border:"#3a1818" },
+  Low:    { text:"#5a5d63", border:"#d3dbd5" },
+  Medium: { text:"#a85f14", border:"#e3c79c" },
+  High:   { text:"#c43030", border:"#e6b5b5" },
 };
-const MEMBER_COLORS = ["#6b8f71","#6b8ccc","#4a9e60","#c47a30","#a07acc","#8aae91","#3a9acc","#c43060"];
-const COLOR_OPTIONS = ["#6b8f71","#8aae91","#c47a30","#4a9e60","#6b8ccc","#a07acc","#3a9acc","#c43060","#c43030","#5a5d63","#888","#2a9acc"];
+const MEMBER_COLORS = ["#6b8f71","#4a74c0","#2f7d45","#a85f14","#a07acc","#8aae91","#3a9acc","#c43060"];
+const COLOR_OPTIONS = ["#6b8f71","#8aae91","#a85f14","#2f7d45","#4a74c0","#a07acc","#3a9acc","#c43060","#c43030","#5a5d63","#888","#2a9acc"];
 
 const CHANNELS = ["Email","SMS","Social","Programmatic","Website","Influencer","Dealer","Other"];
 const CHANNEL_COLORS = {
-  Email:"#6b8ccc", SMS:"#4a9e60", Social:"#E1306C", Programmatic:"#a07acc",
-  Website:"#c47a30", Influencer:"#8aae91", Dealer:"#3a9acc", Other:"#5a5d63"
+  Email:"#4a74c0", SMS:"#2f7d45", Social:"#E1306C", Programmatic:"#a07acc",
+  Website:"#a85f14", Influencer:"#8aae91", Dealer:"#3a9acc", Other:"#5a5d63"
 };
 
 function getDaysInMonth(y,m){ return new Date(y,m+1,0).getDate(); }
@@ -66,7 +66,7 @@ function ModalOverlay({children,onClose,isMobile}){
 function MA({onCancel,onSave,onDelete,saveLabel,isMobile}){
   return(
     <div style={{display:"flex",flexDirection:isMobile?"column":"row",justifyContent:"space-between",alignItems:isMobile?"stretch":"center",gap:isMobile?10:0,marginTop:isMobile?8:0}}>
-      {onDelete&&<button onClick={onDelete} style={{background:"#1f1010",border:"1px solid #3a1818",color:"#a05050",borderRadius:8,padding:"11px 16px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",order:isMobile?1:0}}>Delete</button>}
+      {onDelete&&<button onClick={onDelete} style={{background:"#fbeaea",border:"1px solid #e6b5b5",color:"#b03a3a",borderRadius:8,padding:"11px 16px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",order:isMobile?1:0}}>Delete</button>}
       <div style={{display:"flex",gap:8,order:isMobile?0:1}}>
         {!isMobile&&<GhostBtn onClick={onCancel}>Cancel</GhostBtn>}
         <OrangeBtn onClick={onSave} style={{flex:isMobile?1:undefined}}>{saveLabel}</OrangeBtn>
@@ -81,7 +81,7 @@ function Avatar({name,color,size=28}){
 }
 
 function ProgressBar({value,height=4}){
-  return <div style={{height,background:SURFACE2,borderRadius:height,overflow:"hidden"}}><div style={{height:"100%",width:`${Math.min(100,Math.max(0,value))}%`,background:value===100?"#4a9e60":ORANGE,borderRadius:height,transition:"width 0.3s"}}/></div>;
+  return <div style={{height,background:SURFACE2,borderRadius:height,overflow:"hidden"}}><div style={{height:"100%",width:`${Math.min(100,Math.max(0,value))}%`,background:value===100?"#2f7d45":ORANGE,borderRadius:height,transition:"width 0.3s"}}/></div>;
 }
 
 // ── Carousel image uploader ──────────────────────────────────────────────────
@@ -317,11 +317,11 @@ function SubtaskPanel({taskId}){
   return(
     <div style={{marginBottom:20}}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:10}}><FL>Steps</FL>{total>0&&<span style={{fontSize:12,color:TEXT3}}>{completed}/{total} complete</span>}</div>
-      {total>0&&<div style={{marginBottom:12}}><ProgressBar value={pct}/><div style={{fontSize:10,color:pct===100?"#4a9e60":TEXT3,textAlign:"right",marginTop:4}}>{pct}%</div></div>}
+      {total>0&&<div style={{marginBottom:12}}><ProgressBar value={pct}/><div style={{fontSize:10,color:pct===100?"#2f7d45":TEXT3,textAlign:"right",marginTop:4}}>{pct}%</div></div>}
       <div style={{display:"flex",flexDirection:"column",gap:6,marginBottom:12}}>
         {subtasks.map((sub,idx)=>(
-          <div key={sub.id} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 12px",background:BG,borderRadius:8,border:`1px solid ${sub.completed?"#1a3020":BORDER}`}}>
-            <button onClick={()=>toggleSubtask(sub)} style={{width:20,height:20,borderRadius:4,border:`1px solid ${sub.completed?"#4a9e60":BORDER2}`,background:sub.completed?"#4a9e6022":"transparent",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,padding:0}}>{sub.completed&&<span style={{fontSize:12,color:"#4a9e60"}}>✓</span>}</button>
+          <div key={sub.id} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 12px",background:BG,borderRadius:8,border:`1px solid ${sub.completed?"#b4d9bc":BORDER}`}}>
+            <button onClick={()=>toggleSubtask(sub)} style={{width:20,height:20,borderRadius:4,border:`1px solid ${sub.completed?"#2f7d45":BORDER2}`,background:sub.completed?"#2f7d4522":"transparent",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,padding:0}}>{sub.completed&&<span style={{fontSize:12,color:"#2f7d45"}}>✓</span>}</button>
             <span style={{flex:1,fontSize:14,color:sub.completed?TEXT3:TEXT2,textDecoration:sub.completed?"line-through":"none"}}>{idx+1}. {sub.name}</span>
             <button onClick={()=>deleteSubtask(sub.id)} style={{background:"none",border:"none",color:TEXT3,cursor:"pointer",fontSize:18,padding:"0 4px",lineHeight:1}}>×</button>
           </div>
@@ -359,7 +359,7 @@ function EventTypeManager({eventTypes,setEventTypes,onClose,isMobile}){
         <input value={newName} onChange={e=>setNewName(e.target.value)} onKeyDown={e=>{if(e.key==="Enter") addType();}} placeholder="Type name..." style={{...inputStyle,marginBottom:12}}/>
         <FL>Color</FL>
         <div style={{display:"flex",gap:10,flexWrap:"wrap",marginBottom:16}}>{COLOR_OPTIONS.map(c=><button key={c} onClick={()=>setNewColor(c)} style={{width:28,height:28,borderRadius:5,background:c,border:newColor===c?`2px solid ${TEXT1}`:`2px solid transparent`,cursor:"pointer",padding:0,flexShrink:0}}/>)}</div>
-        {err&&<div style={{fontSize:13,color:"#c47a30",marginBottom:12}}>{err}</div>}
+        {err&&<div style={{fontSize:13,color:"#a85f14",marginBottom:12}}>{err}</div>}
         <OrangeBtn onClick={addType} style={{width:"100%"}}>+ Add Type</OrangeBtn>
       </div>
     </ModalOverlay>
@@ -380,7 +380,7 @@ function ProfileModal({currentUser,setCurrentUser,onClose,isMobile}){
       <FL>Name</FL><input value={name} onChange={e=>setName(e.target.value)} style={{...inputStyle,marginBottom:14}}/>
       <FL>Email Address</FL><input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" style={{...inputStyle,marginBottom:8}}/>
       <div style={{fontSize:12,color:TEXT3,marginBottom:20}}>Used for task assignment notifications</div>
-      {msg&&<div style={{fontSize:13,color:"#4a9e60",marginBottom:12}}>{msg}</div>}
+      {msg&&<div style={{fontSize:13,color:"#2f7d45",marginBottom:12}}>{msg}</div>}
       <MA onCancel={onClose} onSave={save} saveLabel={saving?"Saving...":"Save Profile"} isMobile={isMobile}/>
     </ModalOverlay>
   );
@@ -432,7 +432,7 @@ function SocialAccountManager({socialAccounts,setSocialAccounts,onClose,isMobile
             <span style={{flex:1,fontSize:13,color:TEXT1,fontWeight:500}}>@{a.handle}</span>
             {a.label&&<span style={{fontSize:12,color:TEXT3}}>{a.label}</span>}
             <button onClick={()=>deleteAccount(a.id)} style={{background:"none",border:"none",color:TEXT3,cursor:"pointer",fontSize:18,padding:"0 4px",lineHeight:1}}
-              onMouseEnter={e=>e.currentTarget.style.color="#a05050"}
+              onMouseEnter={e=>e.currentTarget.style.color="#b03a3a"}
               onMouseLeave={e=>e.currentTarget.style.color=TEXT3}
             >×</button>
           </div>
@@ -446,7 +446,7 @@ function SocialAccountManager({socialAccounts,setSocialAccounts,onClose,isMobile
           <input value={handle} onChange={e=>setHandle(e.target.value)} onKeyDown={e=>{if(e.key==="Enter") addAccount();}} placeholder="@handle" style={{...inputStyle,flex:1}}/>
           <input value={label} onChange={e=>setLabel(e.target.value)} onKeyDown={e=>{if(e.key==="Enter") addAccount();}} placeholder="Label (optional)" style={{...inputStyle,flex:1}}/>
         </div>
-        {err&&<div style={{fontSize:12,color:"#c47a30",marginBottom:10}}>{err}</div>}
+        {err&&<div style={{fontSize:12,color:"#a85f14",marginBottom:10}}>{err}</div>}
         <OrangeBtn onClick={addAccount} style={{width:"100%"}}>+ Add Account</OrangeBtn>
       </div>
     </ModalOverlay>
@@ -490,7 +490,7 @@ function MemberDetailModal({member,tasks,campaigns,taskAssignees,onClose,isMobil
         <button onClick={()=>setTab("active")} style={{background:"none",border:"none",borderBottom:tab==="active"?`2px solid ${ORANGE}`:"2px solid transparent",color:tab==="active"?TEXT1:TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:tab==="active"?500:400,marginBottom:-1}}>
           Active <span style={{fontSize:11,color:TEXT3,marginLeft:4}}>({activeTasks.length})</span>
         </button>
-        <button onClick={()=>setTab("complete")} style={{background:"none",border:"none",borderBottom:tab==="complete"?`2px solid #4a9e60`:"2px solid transparent",color:tab==="complete"?"#4a9e60":TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:tab==="complete"?500:400,marginBottom:-1}}>
+        <button onClick={()=>setTab("complete")} style={{background:"none",border:"none",borderBottom:tab==="complete"?`2px solid #2f7d45`:"2px solid transparent",color:tab==="complete"?"#2f7d45":TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:tab==="complete"?500:400,marginBottom:-1}}>
           Complete <span style={{fontSize:11,color:TEXT3,marginLeft:4}}>({completedTasks.length})</span>
         </button>
       </div>
@@ -505,7 +505,7 @@ function MemberDetailModal({member,tasks,campaigns,taskAssignees,onClose,isMobil
           const linkedCampaign=t.campaign_id?campaigns.find(c=>c.id===t.campaign_id):null;
           const isComplete=t.status==="Complete";
           return(
-            <div key={t.id} style={{padding:"12px 14px",background:BG,border:`1px solid ${isComplete?"#1a3020":BORDER}`,borderRadius:8,borderLeft:chColor?`3px solid ${chColor}`:isComplete?`3px solid #4a9e60`:`3px solid transparent`}}>
+            <div key={t.id} style={{padding:"12px 14px",background:BG,border:`1px solid ${isComplete?"#b4d9bc":BORDER}`,borderRadius:8,borderLeft:chColor?`3px solid ${chColor}`:isComplete?`3px solid #2f7d45`:`3px solid transparent`}}>
               <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:8,marginBottom:6}}>
                 <span style={{fontSize:13,color:isComplete?TEXT3:TEXT1,fontWeight:500,flex:1,textDecoration:isComplete?"line-through":"none"}}>{t.name}</span>
                 <span style={{fontSize:11,color:sc.text,background:sc.bg,border:`1px solid ${sc.border}`,borderRadius:4,padding:"2px 7px",whiteSpace:"nowrap",flexShrink:0}}>{t.status}</span>
@@ -566,8 +566,8 @@ function InviteModal({onClose,isMobile}){
       <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:20,marginBottom:4,color:TEXT1}}>Invite Team Member</div>
       <div style={{fontSize:13,color:TEXT3,marginBottom:20}}>They'll receive an email to set their password and join the workspace.</div>
 
-      {msg&&<div style={{fontSize:13,color:"#4a9e60",background:"#0d2a1488",border:"1px solid #1a3020",borderRadius:8,padding:"10px 14px",marginBottom:16,lineHeight:1.5}}>{msg}</div>}
-      {err&&<div style={{fontSize:13,color:"#c47a30",background:"#2a220088",border:"1px solid #3a2a18",borderRadius:8,padding:"10px 14px",marginBottom:16}}>{err}</div>}
+      {msg&&<div style={{fontSize:13,color:"#2f7d45",background:"#e1f1e588",border:"1px solid #b4d9bc",borderRadius:8,padding:"10px 14px",marginBottom:16,lineHeight:1.5}}>{msg}</div>}
+      {err&&<div style={{fontSize:13,color:"#a85f14",background:"#fbf1cf88",border:"1px solid #e3c79c",borderRadius:8,padding:"10px 14px",marginBottom:16}}>{err}</div>}
 
       <FL>Their Name</FL>
       <input value={name} onChange={e=>setName(e.target.value)} placeholder="Full name" style={{...inputStyle,marginBottom:12}}/>
@@ -648,8 +648,8 @@ function AuthScreen({onAuth}){
         </div>
         <div style={{fontSize:11,color:TEXT3,marginBottom:24,letterSpacing:"0.1em",textTransform:"uppercase"}}>Marketing Task Manager · Team Access</div>
 
-        {msg&&<div style={{fontSize:13,color:"#4a9e60",background:"#0d2a1488",border:"1px solid #1a3020",borderRadius:8,padding:"10px 14px",marginBottom:16}}>{msg}</div>}
-        {err&&<div style={{fontSize:13,color:"#c47a30",background:"#2a220088",border:"1px solid #3a2a18",borderRadius:8,padding:"10px 14px",marginBottom:16}}>{err}</div>}
+        {msg&&<div style={{fontSize:13,color:"#2f7d45",background:"#e1f1e588",border:"1px solid #b4d9bc",borderRadius:8,padding:"10px 14px",marginBottom:16}}>{msg}</div>}
+        {err&&<div style={{fontSize:13,color:"#a85f14",background:"#fbf1cf88",border:"1px solid #e3c79c",borderRadius:8,padding:"10px 14px",marginBottom:16}}>{err}</div>}
 
         {mode==="login"&&(<>
           <FL>Email</FL>
@@ -793,7 +793,7 @@ function exportCalendarPDF(year,month,posts,postImagesMap,campaigns,calendarNote
         return `
           <td class="day">
             <div class="day-num ${isToday?"today":""}">${day}</div>
-            ${note?`<div style="font-size:10px;color:#c47a30;background:#fff8f0;border:1px solid #f5d5a0;border-radius:4px;padding:3px 6px;margin-bottom:5px;line-height:1.4;">📝 ${note.note}</div>`:""}
+            ${note?`<div style="font-size:10px;color:#a85f14;background:#fff8f0;border:1px solid #f5d5a0;border-radius:4px;padding:3px 6px;margin-bottom:5px;line-height:1.4;">📝 ${note.note}</div>`:""}
             ${postsHtml||""}
           </td>
         `;
@@ -1301,7 +1301,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                             <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}>
                               <span style={{fontSize:11,fontWeight:isToday(contentYear,contentMonth,day)?600:400,color:isToday(contentYear,contentMonth,day)?ORANGE:TEXT3,background:isToday(contentYear,contentMonth,day)?ORANGE+"22":"transparent",borderRadius:3,padding:isToday(contentYear,contentMonth,day)?"1px 4px":0}}>{day}</span>
                               <div style={{display:"flex",gap:3,alignItems:"center"}}>
-                                <button onClick={()=>openNoteModal(mkDate(contentYear,contentMonth,day))} style={{background:"none",border:"none",color:calendarNotes[mkDate(contentYear,contentMonth,day)]?"#c47a30":TEXT3,borderRadius:3,width:14,height:14,cursor:"pointer",fontSize:10,display:"flex",alignItems:"center",justifyContent:"center",padding:0,lineHeight:1}}
+                                <button onClick={()=>openNoteModal(mkDate(contentYear,contentMonth,day))} style={{background:"none",border:"none",color:calendarNotes[mkDate(contentYear,contentMonth,day)]?"#a85f14":TEXT3,borderRadius:3,width:14,height:14,cursor:"pointer",fontSize:10,display:"flex",alignItems:"center",justifyContent:"center",padding:0,lineHeight:1}}
                                   title="Add note"
                                 >✎</button>
                                 <button onClick={()=>openAddPost(day)} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT3,borderRadius:3,width:16,height:16,cursor:"pointer",fontSize:12,display:"flex",alignItems:"center",justifyContent:"center",padding:0}}>+</button>
@@ -1313,7 +1313,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                                 onDragStart={e=>{ e.stopPropagation(); setDraggingNote({ds:mkDate(contentYear,contentMonth,day),note:calendarNotes[mkDate(contentYear,contentMonth,day)]}); }}
                                 onDragEnd={()=>{ setDraggingNote(null); setDragOver(null); }}
                                 onClick={()=>{ if(!draggingNote) openNoteModal(mkDate(contentYear,contentMonth,day)); }}
-                                style={{fontSize:9,color:"#c47a30",background:"#2a1a0088",border:"1px solid #3a2a1888",borderRadius:3,padding:"2px 5px",marginBottom:3,cursor:"grab",lineHeight:1.3,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",userSelect:"none",opacity:draggingNote?.ds===mkDate(contentYear,contentMonth,day)?0.4:1}}
+                                style={{fontSize:9,color:"#a85f14",background:"#fcefdc88",border:"1px solid #e3c79c88",borderRadius:3,padding:"2px 5px",marginBottom:3,cursor:"grab",lineHeight:1.3,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",userSelect:"none",opacity:draggingNote?.ds===mkDate(contentYear,contentMonth,day)?0.4:1}}
                               >
                                 ⠿ 📝 {calendarNotes[mkDate(contentYear,contentMonth,day)].note}
                               </div>
@@ -1412,8 +1412,8 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                                   if(draggingNote) await moveNote(draggingNote.ds,ds);
                                 }}
                                 onClick={()=>{ if(!draggingNote) openNoteModal(ds); }}
-                                style={{background:note?"#2a1a0088":"transparent",border:note?"1px solid #3a2a1888":`1px dashed ${BORDER}`,borderRadius:5,padding:"5px 7px",fontSize:10,color:note?"#c47a30":TEXT3,lineHeight:1.4,minHeight:28,display:"flex",alignItems:"center",gap:4,position:"relative"}}
-                                onMouseEnter={e=>{if(!note){e.currentTarget.style.borderColor="#c47a30";e.currentTarget.style.color="#c47a30";}}}
+                                style={{background:note?"#fcefdc88":"transparent",border:note?"1px solid #e3c79c88":`1px dashed ${BORDER}`,borderRadius:5,padding:"5px 7px",fontSize:10,color:note?"#a85f14":TEXT3,lineHeight:1.4,minHeight:28,display:"flex",alignItems:"center",gap:4,position:"relative"}}
+                                onMouseEnter={e=>{if(!note){e.currentTarget.style.borderColor="#a85f14";e.currentTarget.style.color="#a85f14";}}}
                                 onMouseLeave={e=>{if(!note){e.currentTarget.style.borderColor=BORDER;e.currentTarget.style.color=TEXT3;}}}
                               >
                                 {note?(
@@ -1550,8 +1550,8 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                               {dayItems.slice(0,3).map(item=>{
                                 if(item._type==="task"){
                                   const chColor=item.channel?CHANNEL_COLORS[item.channel]||TEXT3:TEXT3;
-                                  const statusBg=item.status==="Complete"?"#0d2a14":item.status==="In Progress"?"#2a2200":item.status==="Review"?"#0d1a2a":"#2a0a0a";
-                                  const statusBorder=item.status==="Complete"?"#4a9e60":item.status==="In Progress"?"#c47a30":item.status==="Review"?"#4a8cc4":"#c43030";
+                                  const statusBg=item.status==="Complete"?"#e1f1e5":item.status==="In Progress"?"#fbf1cf":item.status==="Review"?"#e0eaf8":"#fbe1e1";
+                                  const statusBorder=item.status==="Complete"?"#2f7d45":item.status==="In Progress"?"#a85f14":item.status==="Review"?"#4a8cc4":"#c43030";
                                   const tas=getTaskAssignees(item.id);
                                   return <div key={`task-${item.id}`} onClick={()=>openEditItem("tasks",item)} style={{display:"flex",alignItems:"center",gap:3,background:statusBg,borderRadius:3,padding:"2px 4px",cursor:"pointer",borderLeft:`2px solid ${statusBorder}`}}><span style={{fontSize:9,color:TEXT2,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",flex:1}}>📌 {item.name}</span>{tas.slice(0,2).map(a=><div key={a.id} style={{width:8,height:8,borderRadius:"50%",background:a.color,flexShrink:0}}/>)}</div>;
                                 }
@@ -1599,8 +1599,8 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                           {dayItems.map(item=>{
                             if(item._type==="task"){
                               const chColor=item.channel?CHANNEL_COLORS[item.channel]||TEXT3:TEXT3;
-                              const statusBg=item.status==="Complete"?"#0d2a14":item.status==="In Progress"?"#2a2200":item.status==="Review"?"#0d1a2a":"#2a0a0a";
-                              const statusBorder=item.status==="Complete"?"#4a9e60":item.status==="In Progress"?"#c47a30":item.status==="Review"?"#4a8cc4":"#c43030";
+                              const statusBg=item.status==="Complete"?"#e1f1e5":item.status==="In Progress"?"#fbf1cf":item.status==="Review"?"#e0eaf8":"#fbe1e1";
+                              const statusBorder=item.status==="Complete"?"#2f7d45":item.status==="In Progress"?"#a85f14":item.status==="Review"?"#4a8cc4":"#c43030";
                               const tas=getTaskAssignees(item.id);
                               return(
                                 <div key={`task-${item.id}`} onClick={()=>openEditItem("tasks",item)} style={{background:statusBg,border:`1px solid ${statusBorder}44`,borderLeft:`3px solid ${statusBorder}`,borderRadius:6,padding:"8px 10px",cursor:"pointer"}}>
@@ -1646,7 +1646,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
           {activeList==="tasks"&&(
             <div style={{display:"flex",gap:0,marginBottom:16,borderBottom:`1px solid ${BORDER}`}}>
               <button onClick={()=>setTaskView("active")} style={{background:"none",border:"none",borderBottom:taskView==="active"?`2px solid ${ORANGE}`:"2px solid transparent",color:taskView==="active"?TEXT1:TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:taskView==="active"?500:400,marginBottom:-1}}>Active <span style={{fontSize:11,color:TEXT3,marginLeft:4}}>({activeTasks.length})</span></button>
-              <button onClick={()=>setTaskView("complete")} style={{background:"none",border:"none",borderBottom:taskView==="complete"?`2px solid #4a9e60`:"2px solid transparent",color:taskView==="complete"?"#4a9e60":TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:taskView==="complete"?500:400,marginBottom:-1}}>Complete <span style={{fontSize:11,color:TEXT3,marginLeft:4}}>({completedTasks.length})</span></button>
+              <button onClick={()=>setTaskView("complete")} style={{background:"none",border:"none",borderBottom:taskView==="complete"?`2px solid #2f7d45`:"2px solid transparent",color:taskView==="complete"?"#2f7d45":TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:taskView==="complete"?500:400,marginBottom:-1}}>Complete <span style={{fontSize:11,color:TEXT3,marginLeft:4}}>({completedTasks.length})</span></button>
             </div>
           )}
           <div style={{display:"flex",gap:8,marginBottom:10,flexWrap:"wrap"}}>
@@ -1659,7 +1659,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
               {["All",...CHANNELS].map(ch=><button key={ch} onClick={()=>setChannelFilter(ch)} style={{fontSize:11,color:channelFilter===ch?(ch==="All"?TEXT1:CHANNEL_COLORS[ch]||TEXT1):TEXT3,background:channelFilter===ch?SURFACE2:"transparent",border:`1px solid ${channelFilter===ch?(ch==="All"?BORDER2:CHANNEL_COLORS[ch]||BORDER2):BORDER}`,borderRadius:4,padding:"3px 9px",cursor:"pointer",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>{ch}</button>)}
             </div>
           )}
-          {activeList==="tasks"&&taskView==="complete"&&completedTasks.length>0&&<div style={{fontSize:12,color:TEXT3,marginBottom:12,display:"flex",alignItems:"center",gap:6}}><span style={{color:"#4a9e60"}}>✓</span>{completedTasks.length} task{completedTasks.length!==1?"s":""} completed</div>}
+          {activeList==="tasks"&&taskView==="complete"&&completedTasks.length>0&&<div style={{fontSize:12,color:TEXT3,marginBottom:12,display:"flex",alignItems:"center",gap:6}}><span style={{color:"#2f7d45"}}>✓</span>{completedTasks.length} task{completedTasks.length!==1?"s":""} completed</div>}
           <div style={{display:"flex",flexDirection:"column",gap:8}}>
             {filteredData(activeList).length===0&&<div style={{textAlign:"center",padding:"40px 0",color:TEXT3,fontSize:14}}>{activeList==="tasks"&&taskView==="complete"?"No completed tasks yet":"No "+listConfig[activeList].label.toLowerCase()+" yet"}</div>}
             {filteredData(activeList).map(item=>{
@@ -1672,7 +1672,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
               const progress=activeList==="campaigns"?getCampaignProgress(item.id):activeList==="programs"?getProgramProgress(item.id):null;
               const isComplete=item.status==="Complete";
               return(
-                <div key={item.id} onClick={()=>openEditItem(activeList,item)} style={{padding:"14px 16px",background:SURFACE,border:`1px solid ${isComplete?"#1a3020":BORDER}`,borderRadius:10,cursor:"pointer",borderLeft:chColor?`3px solid ${chColor}`:isComplete?`3px solid #4a9e60`:`3px solid transparent`,opacity:isComplete?0.75:1}}>
+                <div key={item.id} onClick={()=>openEditItem(activeList,item)} style={{padding:"14px 16px",background:SURFACE,border:`1px solid ${isComplete?"#b4d9bc":BORDER}`,borderRadius:10,cursor:"pointer",borderLeft:chColor?`3px solid ${chColor}`:isComplete?`3px solid #2f7d45`:`3px solid transparent`,opacity:isComplete?0.75:1}}>
                   <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:8,gap:8}}>
                     <span style={{fontSize:14,color:isComplete?TEXT3:TEXT1,fontWeight:500,flex:1,textDecoration:isComplete?"line-through":"none"}}>{item.name}</span>
                     <span style={{fontSize:11,color:sc.text,background:sc.bg,border:`1px solid ${sc.border}`,borderRadius:4,padding:"3px 8px",whiteSpace:"nowrap",flexShrink:0}}>{item.status}</span>
@@ -1690,7 +1690,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                     )}
                     {activeList==="tasks"&&item.due_date&&<span style={{fontSize:11,color:TEXT3}}>Due {item.due_date}</span>}
                   </div>
-                  {progress&&<div><ProgressBar value={progress.pct}/><div style={{fontSize:10,color:progress.pct===100?"#4a9e60":TEXT3,marginTop:3}}>{progress.done}/{progress.total} tasks complete · {progress.pct}%</div></div>}
+                  {progress&&<div><ProgressBar value={progress.pct}/><div style={{fontSize:10,color:progress.pct===100?"#2f7d45":TEXT3,marginTop:3}}>{progress.done}/{progress.total} tasks complete · {progress.pct}%</div></div>}
                 </div>
               );
             })}
@@ -1729,7 +1729,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                       }
                       {m.email&&<span style={{fontSize:12,color:TEXT3}}>· {m.email}</span>}
                     </div>
-                    {m.id!==currentUser.id&&currentUser.role==="Admin"&&<button onClick={async(e)=>{ e.stopPropagation(); if(!window.confirm(`Remove ${m.name} from the team? This cannot be undone.`)) return; await supabase.from("members").delete().eq("id",m.id); setMembers(prev=>prev.filter(x=>x.id!==m.id)); }} style={{background:"none",border:"1px solid #3a1818",color:"#a05050",borderRadius:5,padding:"2px 8px",cursor:"pointer",fontSize:11,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",marginTop:4,display:"inline-block"}}>Remove</button>}</div>
+                    {m.id!==currentUser.id&&currentUser.role==="Admin"&&<button onClick={async(e)=>{ e.stopPropagation(); if(!window.confirm(`Remove ${m.name} from the team? This cannot be undone.`)) return; await supabase.from("members").delete().eq("id",m.id); setMembers(prev=>prev.filter(x=>x.id!==m.id)); }} style={{background:"none",border:"1px solid #e6b5b5",color:"#b03a3a",borderRadius:5,padding:"2px 8px",cursor:"pointer",fontSize:11,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",marginTop:4,display:"inline-block"}}>Remove</button>}</div>
                   <div style={{textAlign:"right"}}><div style={{fontSize:22,fontWeight:600,color:TEXT1,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>{m.total}</div><div style={{fontSize:10,color:TEXT3}}>tasks</div></div>
                 </div>
                 {m.total>0&&<div style={{marginBottom:10}}><ProgressBar value={Math.round(((m.byStatus["Complete"]||0)/m.total)*100)}/></div>}
@@ -1905,7 +1905,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
           />
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
             {noteModal.existing
-              ?<button onClick={deleteNote} style={{background:"#1f1010",border:"1px solid #3a1818",color:"#a05050",borderRadius:8,padding:"10px 16px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Delete Note</button>
+              ?<button onClick={deleteNote} style={{background:"#fbeaea",border:"1px solid #e6b5b5",color:"#b03a3a",borderRadius:8,padding:"10px 16px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Delete Note</button>
               :<div/>
             }
             <div style={{display:"flex",gap:8}}>
