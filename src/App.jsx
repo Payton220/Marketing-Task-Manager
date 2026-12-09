@@ -6,19 +6,19 @@ const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct
 const DAYS = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const PLATFORM_COLORS = { Instagram:"#E1306C", Twitter:"#1DA1F2", Facebook:"#1877F2", LinkedIn:"#0A66C2", TikTok:"#69C9D0" };
 
-const BG       = "#111213";
-const SURFACE  = "#1c1d1f";
-const SURFACE2 = "#252729";
-const BORDER   = "#2e3033";
-const BORDER2  = "#3a3d42";
-const TEXT1    = "#f2f3f4";
-const TEXT2    = "#9a9da3";
-const TEXT3    = "#5a5d63";
-const ORANGE   = "#d4420a";
-const ORANGEHI = "#e85520";
+const BG       = "#0f1411";
+const SURFACE  = "#181e1a";
+const SURFACE2 = "#202823";
+const BORDER   = "#2b352e";
+const BORDER2  = "#384439";
+const TEXT1    = "#eaf0eb";
+const TEXT2    = "#9aa89d";
+const TEXT3    = "#667568";
+const ORANGE   = "#6b8f71";
+const ORANGEHI = "#8aae91";
 
 const STATUS_COLORS = {
-  "Not Started":{ bg:"#1c1d1f", text:"#5a5d63", border:"#2e3033" },
+  "Not Started":{ bg:"#181e1a", text:"#667568", border:"#2b352e" },
   "In Progress": { bg:"#1e2028", text:"#6b8ccc", border:"#2a3050" },
   "Review":      { bg:"#221a12", text:"#c47a30", border:"#3a2a18" },
   "Complete":    { bg:"#121e15", text:"#4a9e60", border:"#1a3020" },
@@ -28,13 +28,13 @@ const PRIORITY_COLORS = {
   Medium: { text:"#c47a30", border:"#3a2a18" },
   High:   { text:"#c43030", border:"#3a1818" },
 };
-const MEMBER_COLORS = ["#d4420a","#6b8ccc","#4a9e60","#c47a30","#a07acc","#e85520","#3a9acc","#c43060"];
-const COLOR_OPTIONS = ["#d4420a","#e85520","#c47a30","#4a9e60","#6b8ccc","#a07acc","#3a9acc","#c43060","#c43030","#5a5d63","#888","#2a9acc"];
+const MEMBER_COLORS = ["#6b8f71","#6b8ccc","#4a9e60","#c47a30","#a07acc","#8aae91","#3a9acc","#c43060"];
+const COLOR_OPTIONS = ["#6b8f71","#8aae91","#c47a30","#4a9e60","#6b8ccc","#a07acc","#3a9acc","#c43060","#c43030","#5a5d63","#888","#2a9acc"];
 
 const CHANNELS = ["Email","SMS","Social","Programmatic","Website","Influencer","Dealer","Other"];
 const CHANNEL_COLORS = {
   Email:"#6b8ccc", SMS:"#4a9e60", Social:"#E1306C", Programmatic:"#a07acc",
-  Website:"#c47a30", Influencer:"#e85520", Dealer:"#3a9acc", Other:"#5a5d63"
+  Website:"#c47a30", Influencer:"#8aae91", Dealer:"#3a9acc", Other:"#5a5d63"
 };
 
 function getDaysInMonth(y,m){ return new Date(y,m+1,0).getDate(); }
@@ -45,10 +45,10 @@ const today = new Date();
 function useIsMobile(){ const [m,setM]=useState(window.innerWidth<768); useEffect(()=>{ const h=()=>setM(window.innerWidth<768); window.addEventListener("resize",h); return()=>window.removeEventListener("resize",h); },[]); return m; }
 
 const FL = ({children})=><div style={{fontSize:11,color:TEXT3,textTransform:"uppercase",letterSpacing:"0.09em",marginBottom:6,fontWeight:500}}>{children}</div>;
-const inputStyle = {width:"100%",background:BG,border:`1px solid ${BORDER}`,borderRadius:6,color:TEXT1,fontSize:14,padding:"11px 13px",fontFamily:"'DM Sans',sans-serif",outline:"none",boxSizing:"border-box"};
+const inputStyle = {width:"100%",background:BG,border:`1px solid ${BORDER}`,borderRadius:6,color:TEXT1,fontSize:14,padding:"11px 13px",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",outline:"none",boxSizing:"border-box"};
 
-function OrangeBtn({onClick,children,style={}}){ return <button onClick={onClick} style={{background:ORANGE,border:"none",color:"#fff",borderRadius:8,padding:"10px 20px",cursor:"pointer",fontSize:14,fontFamily:"'DM Sans',sans-serif",fontWeight:500,...style}}>{children}</button>; }
-function GhostBtn({onClick,children,style={}}){ return <button onClick={onClick} style={{background:SURFACE2,border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:8,padding:"10px 16px",cursor:"pointer",fontSize:14,fontFamily:"'DM Sans',sans-serif",...style}}>{children}</button>; }
+function OrangeBtn({onClick,children,style={}}){ return <button onClick={onClick} style={{background:ORANGE,border:"none",color:"#fff",borderRadius:8,padding:"10px 20px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:500,...style}}>{children}</button>; }
+function GhostBtn({onClick,children,style={}}){ return <button onClick={onClick} style={{background:SURFACE2,border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:8,padding:"10px 16px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",...style}}>{children}</button>; }
 
 function ModalOverlay({children,onClose,isMobile}){
   const mStyle=isMobile?{position:"fixed",inset:0,background:BG,zIndex:200,overflowY:"auto",padding:"0 0 40px"}:{position:"fixed",inset:0,background:"#00000099",zIndex:200,display:"flex",alignItems:"center",justifyContent:"center",backdropFilter:"blur(4px)"};
@@ -56,7 +56,7 @@ function ModalOverlay({children,onClose,isMobile}){
   return(
     <div style={mStyle} onClick={isMobile?undefined:onClose}>
       <div style={innerStyle} onClick={e=>e.stopPropagation()}>
-        {isMobile&&<div style={{display:"flex",alignItems:"center",padding:"16px 0 20px",borderBottom:`1px solid ${BORDER}`,marginBottom:20}}><button onClick={onClose} style={{background:"none",border:"none",color:ORANGE,fontSize:15,cursor:"pointer",fontFamily:"'DM Sans',sans-serif",padding:0}}>← Back</button></div>}
+        {isMobile&&<div style={{display:"flex",alignItems:"center",padding:"16px 0 20px",borderBottom:`1px solid ${BORDER}`,marginBottom:20}}><button onClick={onClose} style={{background:"none",border:"none",color:ORANGE,fontSize:15,cursor:"pointer",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",padding:0}}>← Back</button></div>}
         {children}
       </div>
     </div>
@@ -66,7 +66,7 @@ function ModalOverlay({children,onClose,isMobile}){
 function MA({onCancel,onSave,onDelete,saveLabel,isMobile}){
   return(
     <div style={{display:"flex",flexDirection:isMobile?"column":"row",justifyContent:"space-between",alignItems:isMobile?"stretch":"center",gap:isMobile?10:0,marginTop:isMobile?8:0}}>
-      {onDelete&&<button onClick={onDelete} style={{background:"#1f1010",border:"1px solid #3a1818",color:"#a05050",borderRadius:8,padding:"11px 16px",cursor:"pointer",fontSize:14,fontFamily:"'DM Sans',sans-serif",order:isMobile?1:0}}>Delete</button>}
+      {onDelete&&<button onClick={onDelete} style={{background:"#1f1010",border:"1px solid #3a1818",color:"#a05050",borderRadius:8,padding:"11px 16px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",order:isMobile?1:0}}>Delete</button>}
       <div style={{display:"flex",gap:8,order:isMobile?0:1}}>
         {!isMobile&&<GhostBtn onClick={onCancel}>Cancel</GhostBtn>}
         <OrangeBtn onClick={onSave} style={{flex:isMobile?1:undefined}}>{saveLabel}</OrangeBtn>
@@ -77,7 +77,7 @@ function MA({onCancel,onSave,onDelete,saveLabel,isMobile}){
 
 function Avatar({name,color,size=28}){
   const initials=(name||"?").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
-  return <div style={{width:size,height:size,borderRadius:"50%",background:color+"22",border:`1px solid ${color}55`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:size*0.38,color,fontWeight:600,flexShrink:0,fontFamily:"'DM Sans',sans-serif"}}>{initials}</div>;
+  return <div style={{width:size,height:size,borderRadius:"50%",background:color+"22",border:`1px solid ${color}55`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:size*0.38,color,fontWeight:600,flexShrink:0,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>{initials}</div>;
 }
 
 function ProgressBar({value,height=4}){
@@ -112,7 +112,7 @@ function CarouselUploader({images,setImages,uploadImage}){
     <div style={{marginBottom:16}}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:8}}>
         <FL>Images {images.length>0&&<span style={{color:TEXT3,fontSize:10,fontWeight:400}}>({images.length} · drag to reorder)</span>}</FL>
-        <button onClick={()=>fileRef.current.click()} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:6,padding:"4px 10px",cursor:"pointer",fontSize:12,fontFamily:"'DM Sans',sans-serif"}}
+        <button onClick={()=>fileRef.current.click()} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:6,padding:"4px 10px",cursor:"pointer",fontSize:12,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}
           onMouseEnter={e=>{e.currentTarget.style.borderColor=ORANGE;e.currentTarget.style.color=ORANGE;}}
           onMouseLeave={e=>{e.currentTarget.style.borderColor=BORDER;e.currentTarget.style.color=TEXT2;}}
         >+ Add Images</button>
@@ -288,14 +288,14 @@ function PostPreview({post,images,members,onClose,onEdit,isMobile}){
     <div style={{position:"fixed",inset:0,background:"#000000cc",zIndex:300,display:"flex",alignItems:"center",justifyContent:"center",backdropFilter:"blur(8px)"}} onClick={onClose}>
       <div onClick={e=>e.stopPropagation()} style={{display:"flex",flexDirection:"column",alignItems:"center",gap:16,maxHeight:"90vh",overflowY:"auto",padding:"20px 16px"}}>
         <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap",justifyContent:"center"}}>
-          <span style={{fontSize:13,color:pc,border:`1px solid ${pc}55`,borderRadius:6,padding:"4px 12px",fontFamily:"'DM Sans',sans-serif",fontWeight:500}}>{platform}</span>
-          <span style={{fontSize:12,color:TEXT3,fontFamily:"'DM Sans',sans-serif"}}>Preview{images&&images.length>1?` · ${images.length} slides`:""}</span>
-          {post.collab_brands&&<span style={{fontSize:12,color:"#a07acc",border:"1px solid #a07acc55",borderRadius:6,padding:"4px 10px",fontFamily:"'DM Sans',sans-serif"}}>🤝 {post.collab_brands}</span>}
+          <span style={{fontSize:13,color:pc,border:`1px solid ${pc}55`,borderRadius:6,padding:"4px 12px",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:500}}>{platform}</span>
+          <span style={{fontSize:12,color:TEXT3,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Preview{images&&images.length>1?` · ${images.length} slides`:""}</span>
+          {post.collab_brands&&<span style={{fontSize:12,color:"#a07acc",border:"1px solid #a07acc55",borderRadius:6,padding:"4px 10px",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>🤝 {post.collab_brands}</span>}
         </div>
         {renderPreview()}
         <div style={{display:"flex",gap:10}}>
-          <button onClick={onEdit} style={{background:ORANGE,border:"none",color:"#fff",borderRadius:8,padding:"10px 24px",cursor:"pointer",fontSize:14,fontFamily:"'DM Sans',sans-serif",fontWeight:500}}>Edit Post</button>
-          <button onClick={onClose} style={{background:SURFACE,border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:8,padding:"10px 24px",cursor:"pointer",fontSize:14,fontFamily:"'DM Sans',sans-serif"}}>Close</button>
+          <button onClick={onEdit} style={{background:ORANGE,border:"none",color:"#fff",borderRadius:8,padding:"10px 24px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:500}}>Edit Post</button>
+          <button onClick={onClose} style={{background:SURFACE,border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:8,padding:"10px 24px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Close</button>
         </div>
       </div>
     </div>
@@ -330,7 +330,7 @@ function SubtaskPanel({taskId}){
       </div>
       <div style={{display:"flex",gap:8}}>
         <input value={newName} onChange={e=>setNewName(e.target.value)} onKeyDown={e=>{if(e.key==="Enter") addSubtask();}} placeholder="Add a step..." style={{...inputStyle,flex:1}}/>
-        <button onClick={addSubtask} style={{background:SURFACE2,border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:8,padding:"11px 16px",cursor:"pointer",fontSize:14,fontFamily:"'DM Sans',sans-serif",whiteSpace:"nowrap"}}>+ Add</button>
+        <button onClick={addSubtask} style={{background:SURFACE2,border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:8,padding:"11px 16px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",whiteSpace:"nowrap"}}>+ Add</button>
       </div>
     </div>
   );
@@ -344,7 +344,7 @@ function EventTypeManager({eventTypes,setEventTypes,onClose,isMobile}){
   const deleteType=async(id)=>{ await supabase.from("event_types").delete().eq("id",id); setEventTypes(prev=>prev.filter(t=>t.id!==id)); };
   return(
     <ModalOverlay onClose={onClose} isMobile={isMobile}>
-      <div style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:4,color:TEXT1}}>Manage Event Types</div>
+      <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:20,marginBottom:4,color:TEXT1}}>Manage Event Types</div>
       <div style={{fontSize:13,color:TEXT3,marginBottom:20}}>Add or remove tags for the Events calendar</div>
       <div style={{display:"flex",flexDirection:"column",gap:8,marginBottom:20}}>
         {eventTypes.map(t=>(
@@ -374,7 +374,7 @@ function ProfileModal({currentUser,setCurrentUser,onClose,isMobile}){
   const save=async()=>{ setSaving(true); const{data,error}=await supabase.from("members").update({email:email.trim(),name:name.trim()}).eq("id",currentUser.id).select().single(); setSaving(false); if(error){setMsg("Error saving."); return;} setCurrentUser({...currentUser,...data}); setMsg("Saved!"); setTimeout(()=>onClose(),800); };
   return(
     <ModalOverlay onClose={onClose} isMobile={isMobile}>
-      <div style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:4,color:TEXT1}}>Edit Profile</div>
+      <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:20,marginBottom:4,color:TEXT1}}>Edit Profile</div>
       <div style={{fontSize:13,color:TEXT3,marginBottom:20}}>Update your name or email</div>
       <div style={{display:"flex",justifyContent:"center",marginBottom:20}}><Avatar name={currentUser.name} color={currentUser.color} size={60}/></div>
       <FL>Name</FL><input value={name} onChange={e=>setName(e.target.value)} style={{...inputStyle,marginBottom:14}}/>
@@ -411,13 +411,13 @@ function SocialAccountManager({socialAccounts,setSocialAccounts,onClose,isMobile
 
   return(
     <ModalOverlay onClose={onClose} isMobile={isMobile}>
-      <div style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:4,color:TEXT1}}>Manage Social Accounts</div>
+      <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:20,marginBottom:4,color:TEXT1}}>Manage Social Accounts</div>
       <div style={{fontSize:13,color:TEXT3,marginBottom:20}}>Save handles for quick selection when creating posts</div>
 
       {/* Platform tabs */}
       <div style={{display:"flex",gap:4,marginBottom:20,flexWrap:"wrap"}}>
         {Object.entries(PLATFORM_COLORS).map(([p,c])=>(
-          <button key={p} onClick={()=>setPlatform(p)} style={{fontSize:12,color:platform===p?c:TEXT3,background:platform===p?`${c}22`:"transparent",border:`1px solid ${platform===p?c:BORDER}`,borderRadius:6,padding:"5px 12px",cursor:"pointer",fontFamily:"'DM Sans',sans-serif",fontWeight:platform===p?500:400}}>
+          <button key={p} onClick={()=>setPlatform(p)} style={{fontSize:12,color:platform===p?c:TEXT3,background:platform===p?`${c}22`:"transparent",border:`1px solid ${platform===p?c:BORDER}`,borderRadius:6,padding:"5px 12px",cursor:"pointer",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:platform===p?500:400}}>
             {p} {socialAccounts.filter(a=>a.platform===p).length>0&&<span style={{fontSize:10,opacity:0.7}}>({socialAccounts.filter(a=>a.platform===p).length})</span>}
           </button>
         ))}
@@ -466,7 +466,7 @@ function MemberDetailModal({member,tasks,campaigns,taskAssignees,onClose,isMobil
       <div style={{display:"flex",alignItems:"center",gap:14,marginBottom:20}}>
         <Avatar name={member.name} color={member.color} size={48}/>
         <div>
-          <div style={{fontFamily:"'Playfair Display',serif",fontSize:20,color:TEXT1}}>{member.name}</div>
+          <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:20,color:TEXT1}}>{member.name}</div>
           <div style={{fontSize:13,color:TEXT3}}>{member.role}{member.email?` · ${member.email}`:""}</div>
         </div>
       </div>
@@ -487,10 +487,10 @@ function MemberDetailModal({member,tasks,campaigns,taskAssignees,onClose,isMobil
 
       {/* Tabs */}
       <div style={{display:"flex",borderBottom:`1px solid ${BORDER}`,marginBottom:16}}>
-        <button onClick={()=>setTab("active")} style={{background:"none",border:"none",borderBottom:tab==="active"?`2px solid ${ORANGE}`:"2px solid transparent",color:tab==="active"?TEXT1:TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'DM Sans',sans-serif",fontWeight:tab==="active"?500:400,marginBottom:-1}}>
+        <button onClick={()=>setTab("active")} style={{background:"none",border:"none",borderBottom:tab==="active"?`2px solid ${ORANGE}`:"2px solid transparent",color:tab==="active"?TEXT1:TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:tab==="active"?500:400,marginBottom:-1}}>
           Active <span style={{fontSize:11,color:TEXT3,marginLeft:4}}>({activeTasks.length})</span>
         </button>
-        <button onClick={()=>setTab("complete")} style={{background:"none",border:"none",borderBottom:tab==="complete"?`2px solid #4a9e60`:"2px solid transparent",color:tab==="complete"?"#4a9e60":TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'DM Sans',sans-serif",fontWeight:tab==="complete"?500:400,marginBottom:-1}}>
+        <button onClick={()=>setTab("complete")} style={{background:"none",border:"none",borderBottom:tab==="complete"?`2px solid #4a9e60`:"2px solid transparent",color:tab==="complete"?"#4a9e60":TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:tab==="complete"?500:400,marginBottom:-1}}>
           Complete <span style={{fontSize:11,color:TEXT3,marginLeft:4}}>({completedTasks.length})</span>
         </button>
       </div>
@@ -563,7 +563,7 @@ function InviteModal({onClose,isMobile}){
 
   return(
     <ModalOverlay onClose={onClose} isMobile={isMobile}>
-      <div style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:4,color:TEXT1}}>Invite Team Member</div>
+      <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:20,marginBottom:4,color:TEXT1}}>Invite Team Member</div>
       <div style={{fontSize:13,color:TEXT3,marginBottom:20}}>They'll receive an email to set their password and join the workspace.</div>
 
       {msg&&<div style={{fontSize:13,color:"#4a9e60",background:"#0d2a1488",border:"1px solid #1a3020",borderRadius:8,padding:"10px 14px",marginBottom:16,lineHeight:1.5}}>{msg}</div>}
@@ -637,14 +637,13 @@ function AuthScreen({onAuth}){
   };
 
   return(
-    <div style={{minHeight:"100vh",background:BG,display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"'DM Sans',sans-serif",padding:"20px 16px"}}>
-      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+    <div style={{minHeight:"100vh",background:BG,display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",padding:"20px 16px"}}>
       <div style={{width:"100%",maxWidth:420,background:SURFACE,border:`1px solid ${BORDER}`,borderRadius:14,padding:isMobile?"24px 20px":40,boxShadow:"0 24px 80px #00000099"}}>
         <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:20}}>
           <div style={{width:4,height:32,background:ORANGE,borderRadius:2}}/>
           <div>
-            <div style={{fontFamily:"'Playfair Display',serif",fontSize:isMobile?18:22,color:TEXT1,lineHeight:1.2}}>Sales & Marketing</div>
-            <div style={{fontFamily:"'Playfair Display',serif",fontSize:isMobile?18:22,color:ORANGE,lineHeight:1.2}}>Task Manager</div>
+            <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?18:22,color:TEXT1,lineHeight:1.2}}>Sales & Marketing</div>
+            <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?18:22,color:ORANGE,lineHeight:1.2}}>Task Manager</div>
           </div>
         </div>
         <div style={{fontSize:11,color:TEXT3,marginBottom:24,letterSpacing:"0.1em",textTransform:"uppercase"}}>Marketing Task Manager · Team Access</div>
@@ -659,8 +658,8 @@ function AuthScreen({onAuth}){
           <input type="password" value={password} onChange={e=>setPassword(e.target.value)} onKeyDown={e=>{if(e.key==="Enter") handleLogin();}} placeholder="••••••••" style={{...inputStyle,marginBottom:20}}/>
           <OrangeBtn onClick={handleLogin} style={{width:"100%",padding:"13px 0",fontSize:15,marginBottom:14}}>{loading?"Signing in...":"Sign In"}</OrangeBtn>
           <div style={{display:"flex",justifyContent:"space-between"}}>
-            <button onClick={()=>{setMode("signup");setErr("");setMsg("");}} style={{background:"none",border:"none",color:ORANGE,fontSize:13,cursor:"pointer",padding:0,fontFamily:"'DM Sans',sans-serif"}}>Create account</button>
-            <button onClick={()=>{setMode("forgot");setErr("");setMsg("");}} style={{background:"none",border:"none",color:TEXT3,fontSize:13,cursor:"pointer",padding:0,fontFamily:"'DM Sans',sans-serif"}}>Forgot password?</button>
+            <button onClick={()=>{setMode("signup");setErr("");setMsg("");}} style={{background:"none",border:"none",color:ORANGE,fontSize:13,cursor:"pointer",padding:0,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Create account</button>
+            <button onClick={()=>{setMode("forgot");setErr("");setMsg("");}} style={{background:"none",border:"none",color:TEXT3,fontSize:13,cursor:"pointer",padding:0,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Forgot password?</button>
           </div>
         </>)}
 
@@ -672,7 +671,7 @@ function AuthScreen({onAuth}){
           <FL>Password</FL>
           <input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Min 8 characters" style={{...inputStyle,marginBottom:20}}/>
           <OrangeBtn onClick={handleSignup} style={{width:"100%",padding:"13px 0",fontSize:15,marginBottom:14}}>{loading?"Creating account...":"Create Account"}</OrangeBtn>
-          <button onClick={()=>{setMode("login");setErr("");setMsg("");}} style={{background:"none",border:"none",color:TEXT3,fontSize:13,cursor:"pointer",padding:0,fontFamily:"'DM Sans',sans-serif"}}>Back to sign in</button>
+          <button onClick={()=>{setMode("login");setErr("");setMsg("");}} style={{background:"none",border:"none",color:TEXT3,fontSize:13,cursor:"pointer",padding:0,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Back to sign in</button>
         </>)}
 
         {mode==="forgot"&&(<>
@@ -680,7 +679,7 @@ function AuthScreen({onAuth}){
           <FL>Email</FL>
           <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" style={{...inputStyle,marginBottom:20}}/>
           <OrangeBtn onClick={handleForgot} style={{width:"100%",padding:"13px 0",fontSize:15,marginBottom:14}}>{loading?"Sending...":"Send Reset Link"}</OrangeBtn>
-          <button onClick={()=>{setMode("login");setErr("");setMsg("");}} style={{background:"none",border:"none",color:TEXT3,fontSize:13,cursor:"pointer",padding:0,fontFamily:"'DM Sans',sans-serif"}}>Back to sign in</button>
+          <button onClick={()=>{setMode("login");setErr("");setMsg("");}} style={{background:"none",border:"none",color:TEXT3,fontSize:13,cursor:"pointer",padding:0,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Back to sign in</button>
         </>)}
       </div>
     </div>
@@ -714,7 +713,7 @@ export default function App(){
   const handleAuth=(member)=>{ setCurrentUser(member); };
   const handleLogout=async()=>{ await supabase.auth.signOut(); setCurrentUser(null); };
 
-  if(!authChecked) return <div style={{minHeight:"100vh",background:BG,display:"flex",alignItems:"center",justifyContent:"center",color:TEXT3,fontFamily:"'DM Sans',sans-serif"}}>Loading...</div>;
+  if(!authChecked) return <div style={{minHeight:"100vh",background:BG,display:"flex",alignItems:"center",justifyContent:"center",color:TEXT3,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Loading...</div>;
   if(!currentUser) return <AuthScreen onAuth={handleAuth}/>;
   return <MainApp currentUser={currentUser} setCurrentUser={setCurrentUser} onLogout={handleLogout}/>;
 }
@@ -745,14 +744,14 @@ function exportCalendarPDF(year,month,posts,postImagesMap,campaigns,calendarNote
   const dayStyles=`
     .day { border: 1px solid #ddd; min-height: 120px; padding: 6px; break-inside: avoid; }
     .day-num { font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px; }
-    .day-num.today { color: #d4420a; }
+    .day-num.today { color: #4a6b4f; }
     .post-card { border-radius: 6px; overflow: hidden; margin-bottom: 6px; border: 1px solid #eee; page-break-inside: avoid; }
     .post-img { width: 100%; height: 80px; object-fit: cover; display: block; }
     .post-img-placeholder { width: 100%; height: 80px; background: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 22px; }
     .post-body { padding: 5px 7px; }
     .post-platform { font-size: 10px; font-weight: 600; margin-bottom: 3px; }
     .post-caption { font-size: 11px; color: #555; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .post-campaign { font-size: 10px; color: #d4420a; margin-top: 2px; }
+    .post-campaign { font-size: 10px; color: #4a6b4f; margin-top: 2px; }
     .empty { background: #fafafa; }
   `;
 
@@ -811,12 +810,12 @@ function exportCalendarPDF(year,month,posts,postImagesMap,campaigns,calendarNote
       <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #fff; color: #222; padding: 24px; }
-        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid #d4420a; }
+        .header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid #4a6b4f; }
         .header-left { display: flex; align-items: center; gap: 12px; }
-        .brand-bar { width: 4px; height: 36px; background: #d4420a; border-radius: 2px; }
+        .brand-bar { width: 4px; height: 36px; background: #4a6b4f; border-radius: 2px; }
         .brand-name { font-size: 22px; font-weight: 700; color: #111; }
         .brand-sub { font-size: 13px; color: #888; margin-top: 2px; }
-        .month-title { font-size: 28px; font-weight: 700; color: #d4420a; }
+        .month-title { font-size: 28px; font-weight: 700; color: #4a6b4f; }
         table { width: 100%; border-collapse: collapse; table-layout: fixed; }
         th { text-align: center; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #888; padding: 6px 0; font-weight: 500; }
         td { vertical-align: top; }
@@ -1150,7 +1149,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
   const activeTasks=tasks.filter(t=>t.status!=="Complete");
   const completedTasks=tasks.filter(t=>t.status==="Complete");
 
-  if(loading) return <div style={{minHeight:"100vh",background:BG,display:"flex",alignItems:"center",justifyContent:"center",color:TEXT3,fontFamily:"'DM Sans',sans-serif"}}>Loading...</div>;
+  if(loading) return <div style={{minHeight:"100vh",background:BG,display:"flex",alignItems:"center",justifyContent:"center",color:TEXT3,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Loading...</div>;
 
   const tabs=[["content","Calendar"],["events","Events"],["tasks","Tasks"],["team","Team"]];
   const pad=isMobile?"16px":"32px 40px";
@@ -1165,7 +1164,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
       <div style={{padding:pad}}>
         <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:16}}>
           <button onClick={onPrev} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:6,width:36,height:36,cursor:"pointer",fontSize:20,display:"flex",alignItems:"center",justifyContent:"center"}}>‹</button>
-          <span style={{fontFamily:"'Playfair Display',serif",fontSize:isMobile?18:22,color:TEXT1}}>{isMobile?MONTHS_SHORT[month]:MONTHS[month]} {year}</span>
+          <span style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?18:22,color:TEXT1}}>{isMobile?MONTHS_SHORT[month]:MONTHS[month]} {year}</span>
           <button onClick={onNext} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:6,width:36,height:36,cursor:"pointer",fontSize:20,display:"flex",alignItems:"center",justifyContent:"center"}}>›</button>
         </div>
         {extraHeader&&<div style={{marginBottom:14}}>{extraHeader}</div>}
@@ -1200,31 +1199,30 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
   };
 
   return(
-    <div style={{minHeight:"100vh",background:BG,fontFamily:"'DM Sans',sans-serif",color:TEXT1,paddingBottom:isMobile?70:0}}>
-      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+    <div style={{minHeight:"100vh",background:BG,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",color:TEXT1,paddingBottom:isMobile?70:0}}>
 
       {/* Header */}
       <div style={{borderBottom:`1px solid ${BORDER}`,padding:isMobile?"0 16px":"0 40px",display:"flex",alignItems:"center",justifyContent:"space-between",background:SURFACE,position:"sticky",top:0,zIndex:20,height:52}}>
         <div style={{display:"flex",alignItems:"center",gap:8}}>
           <div style={{width:3,height:20,background:ORANGE,borderRadius:2}}/>
-          <span style={{fontFamily:"'Playfair Display',serif",fontSize:isMobile?14:17,color:TEXT1}}>{isMobile?"Task Manager":<>Sales & Marketing <span style={{color:ORANGE}}>Task Manager</span></>}</span>
+          <span style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?14:17,color:TEXT1}}>{isMobile?"Task Manager":<>Sales & Marketing <span style={{color:ORANGE}}>Task Manager</span></>}</span>
         </div>
-        {!isMobile&&<div style={{display:"flex"}}>{tabs.map(([id,label])=><button key={id} onClick={()=>setTab(id)} style={{background:"none",border:"none",borderBottom:tab===id?`2px solid ${ORANGE}`:"2px solid transparent",color:tab===id?TEXT1:TEXT3,padding:"0 18px",cursor:"pointer",fontSize:13,fontFamily:"'DM Sans',sans-serif",fontWeight:tab===id?500:400,height:52}}>{id==="content"?"Content Calendar":id==="events"?"Events & Deadlines":label}</button>)}</div>}
+        {!isMobile&&<div style={{display:"flex"}}>{tabs.map(([id,label])=><button key={id} onClick={()=>setTab(id)} style={{background:"none",border:"none",borderBottom:tab===id?`2px solid ${ORANGE}`:"2px solid transparent",color:tab===id?TEXT1:TEXT3,padding:"0 18px",cursor:"pointer",fontSize:13,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:tab===id?500:400,height:52}}>{id==="content"?"Content Calendar":id==="events"?"Events & Deadlines":label}</button>)}</div>}
         <div style={{display:"flex",alignItems:"center",gap:8}}>
           <button onClick={()=>setShowProfile(true)} style={{display:"flex",alignItems:"center",gap:6,background:"none",border:"none",cursor:"pointer",padding:0}}>
             <Avatar name={currentUser.name} color={currentUser.color} size={26}/>
             {!isMobile&&<div style={{textAlign:"left"}}><div style={{fontSize:13,fontWeight:500,color:TEXT1}}>{currentUser.name}</div><div style={{fontSize:11,color:TEXT2}}>{currentUser.email||"Add email"}</div></div>}
           </button>
-          {!isMobile&&<button onClick={onLogout} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT3,borderRadius:6,padding:"5px 10px",cursor:"pointer",fontSize:11,fontFamily:"'DM Sans',sans-serif",marginLeft:4}}>Sign Out</button>}
+          {!isMobile&&<button onClick={onLogout} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT3,borderRadius:6,padding:"5px 10px",cursor:"pointer",fontSize:11,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",marginLeft:4}}>Sign Out</button>}
           {isMobile&&<button onClick={()=>setMenuOpen(v=>!v)} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:6,padding:"5px 10px",cursor:"pointer",fontSize:18,lineHeight:1}}>☰</button>}
         </div>
       </div>
 
       {isMobile&&menuOpen&&(
         <div style={{position:"fixed",top:52,right:0,left:0,background:SURFACE,borderBottom:`1px solid ${BORDER}`,zIndex:19,padding:"8px 0"}}>
-          {[["content","Content Calendar"],["events","Events & Deadlines"],["tasks","Task Manager"],["team","Team"]].map(([id,label])=>(<button key={id} onClick={()=>{setTab(id);setMenuOpen(false);}} style={{width:"100%",background:tab===id?SURFACE2:"transparent",border:"none",borderLeft:tab===id?`3px solid ${ORANGE}`:"3px solid transparent",color:tab===id?TEXT1:TEXT2,padding:"14px 20px",cursor:"pointer",fontSize:15,fontFamily:"'DM Sans',sans-serif",textAlign:"left",display:"block"}}>{label}</button>))}
+          {[["content","Content Calendar"],["events","Events & Deadlines"],["tasks","Task Manager"],["team","Team"]].map(([id,label])=>(<button key={id} onClick={()=>{setTab(id);setMenuOpen(false);}} style={{width:"100%",background:tab===id?SURFACE2:"transparent",border:"none",borderLeft:tab===id?`3px solid ${ORANGE}`:"3px solid transparent",color:tab===id?TEXT1:TEXT2,padding:"14px 20px",cursor:"pointer",fontSize:15,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",textAlign:"left",display:"block"}}>{label}</button>))}
           <div style={{borderTop:`1px solid ${BORDER}`,margin:"8px 0"}}/>
-          <button onClick={()=>{onLogout();setMenuOpen(false);}} style={{width:"100%",background:"transparent",border:"none",color:TEXT3,padding:"12px 20px",cursor:"pointer",fontSize:14,fontFamily:"'DM Sans',sans-serif",textAlign:"left"}}>Sign Out</button>
+          <button onClick={()=>{onLogout();setMenuOpen(false);}} style={{width:"100%",background:"transparent",border:"none",color:TEXT3,padding:"12px 20px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",textAlign:"left"}}>Sign Out</button>
         </div>
       )}
 
@@ -1234,7 +1232,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:16,gap:8,flexWrap:"wrap"}}>
             <div style={{display:"flex",alignItems:"center",gap:12}}>
               <button onClick={calView==="month"?prevContent:prevWeek} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:6,width:36,height:36,cursor:"pointer",fontSize:20,display:"flex",alignItems:"center",justifyContent:"center"}}>‹</button>
-              <span style={{fontFamily:"'Playfair Display',serif",fontSize:isMobile?16:20,color:TEXT1,minWidth:isMobile?140:200,textAlign:"center"}}>
+              <span style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?16:20,color:TEXT1,minWidth:isMobile?140:200,textAlign:"center"}}>
                 {calView==="month"
                   ?`${isMobile?MONTHS_SHORT[contentMonth]:MONTHS[contentMonth]} ${contentYear}`
                   :(()=>{ const days=getWeekDays(); const s=days[0]; const e=days[6]; return s.getMonth()===e.getMonth()?`${MONTHS_SHORT[s.getMonth()]} ${s.getDate()}–${e.getDate()}, ${s.getFullYear()}`:`${MONTHS_SHORT[s.getMonth()]} ${s.getDate()} – ${MONTHS_SHORT[e.getMonth()]} ${e.getDate()}, ${e.getFullYear()}`; })()
@@ -1243,12 +1241,12 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
               <button onClick={calView==="month"?nextContent:nextWeek} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:6,width:36,height:36,cursor:"pointer",fontSize:20,display:"flex",alignItems:"center",justifyContent:"center"}}>›</button>
             </div>
             <div style={{display:"flex",gap:8,alignItems:"center"}}>
-              <button onClick={()=>exportCalendarPDF(contentYear,contentMonth,posts,postImagesMap,campaigns,calendarNotes,MONTHS,PLATFORM_COLORS)} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:6,padding:"6px 14px",cursor:"pointer",fontSize:12,fontFamily:"'DM Sans',sans-serif",display:"flex",alignItems:"center",gap:6}}
+              <button onClick={()=>exportCalendarPDF(contentYear,contentMonth,posts,postImagesMap,campaigns,calendarNotes,MONTHS,PLATFORM_COLORS)} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:6,padding:"6px 14px",cursor:"pointer",fontSize:12,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",display:"flex",alignItems:"center",gap:6}}
                 onMouseEnter={e=>{e.currentTarget.style.borderColor=ORANGE;e.currentTarget.style.color=ORANGE;}}
                 onMouseLeave={e=>{e.currentTarget.style.borderColor=BORDER;e.currentTarget.style.color=TEXT2;}}
               >↓ Export PDF</button>
               <div style={{display:"flex",gap:2,background:SURFACE,border:`1px solid ${BORDER}`,borderRadius:6,padding:3}}>
-                {["month","week"].map(v=><button key={v} onClick={()=>setCalView(v)} style={{background:calView===v?SURFACE2:"transparent",border:calView===v?`1px solid ${BORDER2}`:"1px solid transparent",color:calView===v?TEXT1:TEXT3,borderRadius:4,padding:"5px 14px",cursor:"pointer",fontSize:12,fontFamily:"'DM Sans',sans-serif",fontWeight:calView===v?500:400,textTransform:"capitalize"}}>{v}</button>)}
+                {["month","week"].map(v=><button key={v} onClick={()=>setCalView(v)} style={{background:calView===v?SURFACE2:"transparent",border:calView===v?`1px solid ${BORDER2}`:"1px solid transparent",color:calView===v?TEXT1:TEXT3,borderRadius:4,padding:"5px 14px",cursor:"pointer",fontSize:12,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:calView===v?500:400,textTransform:"capitalize"}}>{v}</button>)}
               </div>
             </div>
           </div>
@@ -1364,7 +1362,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                     {weekDays.map((d,i)=>(
                       <div key={i} style={{textAlign:"center",padding:"6px 4px",background:isTodayDate(d)?ORANGE+"22":SURFACE,border:`1px solid ${isTodayDate(d)?ORANGE:BORDER}`,borderRadius:6}}>
                         <div style={{fontSize:10,color:isTodayDate(d)?ORANGE:TEXT3,textTransform:"uppercase",letterSpacing:"0.08em"}}>{DAYS[d.getDay()]}</div>
-                        <div style={{fontSize:isMobile?14:18,fontWeight:600,color:isTodayDate(d)?ORANGE:TEXT1,fontFamily:"'Playfair Display',serif"}}>{d.getDate()}</div>
+                        <div style={{fontSize:isMobile?14:18,fontWeight:600,color:isTodayDate(d)?ORANGE:TEXT1,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>{d.getDate()}</div>
                         <div style={{fontSize:10,color:TEXT3}}>{MONTHS_SHORT[d.getMonth()]}</div>
                       </div>
                     ))}
@@ -1398,7 +1396,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                           }}
                           style={{display:"flex",flexDirection:"column",gap:6,minHeight:120,background:isDragOver?ORANGE+"11":isFileDrop?"#1a2218":"transparent",border:isDragOver?`1px dashed ${ORANGE}`:isFileDrop?`1px dashed #4a7a4a`:"1px solid transparent",borderRadius:6,padding:4,position:"relative"}}
                         >
-                          <button onClick={()=>openAddPost(d.getDate(),d.getMonth(),d.getFullYear())} style={{background:"none",border:`1px dashed ${BORDER}`,color:TEXT3,borderRadius:5,padding:"4px",cursor:"pointer",fontSize:11,fontFamily:"'DM Sans',sans-serif",width:"100%",textAlign:"center"}}
+                          <button onClick={()=>openAddPost(d.getDate(),d.getMonth(),d.getFullYear())} style={{background:"none",border:`1px dashed ${BORDER}`,color:TEXT3,borderRadius:5,padding:"4px",cursor:"pointer",fontSize:11,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",width:"100%",textAlign:"center"}}
                             onMouseEnter={e=>{e.currentTarget.style.borderColor=ORANGE;e.currentTarget.style.color=ORANGE;}}
                             onMouseLeave={e=>{e.currentTarget.style.borderColor=BORDER;e.currentTarget.style.color=TEXT3;}}
                           >+ Add</button>
@@ -1467,11 +1465,11 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                                     </div>
                                   )}
                                   <div style={{display:"flex",gap:4}}>
-                                    <button onClick={e=>{e.stopPropagation(); if(!draggingPost) setPreviewPost(post);}} style={{flex:1,background:SURFACE2,border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:4,padding:"4px 0",cursor:"pointer",fontSize:10,fontFamily:"'DM Sans',sans-serif"}}
+                                    <button onClick={e=>{e.stopPropagation(); if(!draggingPost) setPreviewPost(post);}} style={{flex:1,background:SURFACE2,border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:4,padding:"4px 0",cursor:"pointer",fontSize:10,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}
                                       onMouseEnter={e=>{e.currentTarget.style.borderColor=ORANGE;e.currentTarget.style.color=ORANGE;}}
                                       onMouseLeave={e=>{e.currentTarget.style.borderColor=BORDER;e.currentTarget.style.color=TEXT2;}}
                                     >Preview</button>
-                                    <button onClick={e=>{e.stopPropagation(); if(!draggingPost) openEditPost(post);}} style={{flex:1,background:SURFACE2,border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:4,padding:"4px 0",cursor:"pointer",fontSize:10,fontFamily:"'DM Sans',sans-serif"}}
+                                    <button onClick={e=>{e.stopPropagation(); if(!draggingPost) openEditPost(post);}} style={{flex:1,background:SURFACE2,border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:4,padding:"4px 0",cursor:"pointer",fontSize:10,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}
                                       onMouseEnter={e=>{e.currentTarget.style.borderColor=BORDER2;e.currentTarget.style.color=TEXT1;}}
                                       onMouseLeave={e=>{e.currentTarget.style.borderColor=BORDER;e.currentTarget.style.color=TEXT2;}}
                                     >Edit</button>
@@ -1500,7 +1498,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
           <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:16,gap:8,flexWrap:"wrap"}}>
             <div style={{display:"flex",alignItems:"center",gap:12}}>
               <button onClick={eventsView==="month"?prevEvents:prevEventsWeek} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:6,width:36,height:36,cursor:"pointer",fontSize:20,display:"flex",alignItems:"center",justifyContent:"center"}}>‹</button>
-              <span style={{fontFamily:"'Playfair Display',serif",fontSize:isMobile?16:20,color:TEXT1,minWidth:isMobile?140:200,textAlign:"center"}}>
+              <span style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?16:20,color:TEXT1,minWidth:isMobile?140:200,textAlign:"center"}}>
                 {eventsView==="month"
                   ?`${isMobile?MONTHS_SHORT[eventsMonth]:MONTHS[eventsMonth]} ${eventsYear}`
                   :(()=>{ const days=getEventsWeekDays(); const s=days[0]; const e=days[6]; return s.getMonth()===e.getMonth()?`${MONTHS_SHORT[s.getMonth()]} ${s.getDate()}–${e.getDate()}, ${s.getFullYear()}`:`${MONTHS_SHORT[s.getMonth()]} ${s.getDate()} – ${MONTHS_SHORT[e.getMonth()]} ${e.getDate()}, ${e.getFullYear()}`; })()
@@ -1509,7 +1507,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
               <button onClick={eventsView==="month"?nextEvents:nextEventsWeek} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:6,width:36,height:36,cursor:"pointer",fontSize:20,display:"flex",alignItems:"center",justifyContent:"center"}}>›</button>
             </div>
             <div style={{display:"flex",gap:2,background:SURFACE,border:`1px solid ${BORDER}`,borderRadius:6,padding:3}}>
-              {["month","week"].map(v=><button key={v} onClick={()=>setEventsView(v)} style={{background:eventsView===v?SURFACE2:"transparent",border:eventsView===v?`1px solid ${BORDER2}`:"1px solid transparent",color:eventsView===v?TEXT1:TEXT3,borderRadius:4,padding:"5px 14px",cursor:"pointer",fontSize:12,fontFamily:"'DM Sans',sans-serif",fontWeight:eventsView===v?500:400,textTransform:"capitalize"}}>{v}</button>)}
+              {["month","week"].map(v=><button key={v} onClick={()=>setEventsView(v)} style={{background:eventsView===v?SURFACE2:"transparent",border:eventsView===v?`1px solid ${BORDER2}`:"1px solid transparent",color:eventsView===v?TEXT1:TEXT3,borderRadius:4,padding:"5px 14px",cursor:"pointer",fontSize:12,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:eventsView===v?500:400,textTransform:"capitalize"}}>{v}</button>)}
             </div>
           </div>
 
@@ -1517,11 +1515,11 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
           <div style={{display:"flex",gap:6,flexWrap:"wrap",alignItems:"center",marginBottom:16}}>
             <div style={{display:"flex",gap:6,flexWrap:"wrap",flex:1}}>
               {eventTypes.map(t=><span key={t.id} style={{fontSize:11,color:t.color,border:`1px solid ${t.color}44`,borderRadius:4,padding:"2px 8px"}}>{t.name}</span>)}
-              <button onClick={()=>setShowTypeManager(true)} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT3,borderRadius:4,padding:"2px 10px",cursor:"pointer",fontSize:11,fontFamily:"'DM Sans',sans-serif"}}>+ Tags</button>
+              <button onClick={()=>setShowTypeManager(true)} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT3,borderRadius:4,padding:"2px 10px",cursor:"pointer",fontSize:11,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>+ Tags</button>
             </div>
             <div style={{display:"flex",gap:4,alignItems:"center",flexWrap:"wrap"}}>
               <span style={{fontSize:10,color:TEXT3}}>Tasks:</span>
-              {["All",...CHANNELS].map(ch=><button key={ch} onClick={()=>setEventsChannelFilter(ch)} style={{fontSize:10,color:eventsChannelFilter===ch?(ch==="All"?TEXT1:CHANNEL_COLORS[ch]||TEXT1):TEXT3,background:eventsChannelFilter===ch?SURFACE2:"transparent",border:`1px solid ${eventsChannelFilter===ch?(ch==="All"?BORDER2:CHANNEL_COLORS[ch]||BORDER2):BORDER}`,borderRadius:4,padding:"2px 7px",cursor:"pointer",fontFamily:"'DM Sans',sans-serif"}}>{ch}</button>)}
+              {["All",...CHANNELS].map(ch=><button key={ch} onClick={()=>setEventsChannelFilter(ch)} style={{fontSize:10,color:eventsChannelFilter===ch?(ch==="All"?TEXT1:CHANNEL_COLORS[ch]||TEXT1):TEXT3,background:eventsChannelFilter===ch?SURFACE2:"transparent",border:`1px solid ${eventsChannelFilter===ch?(ch==="All"?BORDER2:CHANNEL_COLORS[ch]||BORDER2):BORDER}`,borderRadius:4,padding:"2px 7px",cursor:"pointer",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>{ch}</button>)}
             </div>
           </div>
 
@@ -1583,7 +1581,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                     {weekDays.map((d,i)=>(
                       <div key={i} style={{textAlign:"center",padding:"6px 4px",background:isTodayDate(d)?ORANGE+"22":SURFACE,border:`1px solid ${isTodayDate(d)?ORANGE:BORDER}`,borderRadius:6}}>
                         <div style={{fontSize:10,color:isTodayDate(d)?ORANGE:TEXT3,textTransform:"uppercase",letterSpacing:"0.08em"}}>{DAYS[d.getDay()]}</div>
-                        <div style={{fontSize:isMobile?14:18,fontWeight:600,color:isTodayDate(d)?ORANGE:TEXT1,fontFamily:"'Playfair Display',serif"}}>{d.getDate()}</div>
+                        <div style={{fontSize:isMobile?14:18,fontWeight:600,color:isTodayDate(d)?ORANGE:TEXT1,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>{d.getDate()}</div>
                         <div style={{fontSize:10,color:TEXT3}}>{MONTHS_SHORT[d.getMonth()]}</div>
                       </div>
                     ))}
@@ -1594,7 +1592,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                       const dayItems=getDayEventsAndTasksByDate(d);
                       return(
                         <div key={i} style={{display:"flex",flexDirection:"column",gap:5,minHeight:80}}>
-                          <button onClick={()=>{ setEventsMonth(d.getMonth()); setEventsYear(d.getFullYear()); setTimeout(()=>openAddEvent(d.getDate()),10); }} style={{background:"none",border:`1px dashed ${BORDER}`,color:TEXT3,borderRadius:5,padding:"4px",cursor:"pointer",fontSize:11,fontFamily:"'DM Sans',sans-serif",width:"100%",textAlign:"center"}}
+                          <button onClick={()=>{ setEventsMonth(d.getMonth()); setEventsYear(d.getFullYear()); setTimeout(()=>openAddEvent(d.getDate()),10); }} style={{background:"none",border:`1px dashed ${BORDER}`,color:TEXT3,borderRadius:5,padding:"4px",cursor:"pointer",fontSize:11,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",width:"100%",textAlign:"center"}}
                             onMouseEnter={e=>{e.currentTarget.style.borderColor=ORANGE;e.currentTarget.style.color=ORANGE;}}
                             onMouseLeave={e=>{e.currentTarget.style.borderColor=BORDER;e.currentTarget.style.color=TEXT3;}}
                           >+ Add</button>
@@ -1643,12 +1641,12 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
       {tab==="tasks"&&(
         <div style={{padding:pad}}>
           <div style={{display:"flex",gap:4,marginBottom:16,background:SURFACE,borderRadius:8,padding:4,border:`1px solid ${BORDER}`}}>
-            {Object.entries(listConfig).map(([key,{label}])=>(<button key={key} onClick={()=>{setActiveList(key);setSearchQ("");setChannelFilter("All");setTaskView("active");}} style={{flex:1,background:activeList===key?SURFACE2:"transparent",border:activeList===key?`1px solid ${BORDER2}`:"1px solid transparent",color:activeList===key?TEXT1:TEXT3,borderRadius:6,padding:"8px 4px",cursor:"pointer",fontSize:isMobile?12:13,fontFamily:"'DM Sans',sans-serif",fontWeight:activeList===key?500:400,textAlign:"center"}}>{label} <span style={{fontSize:10,color:TEXT3}}>({listConfig[key].data.length})</span></button>))}
+            {Object.entries(listConfig).map(([key,{label}])=>(<button key={key} onClick={()=>{setActiveList(key);setSearchQ("");setChannelFilter("All");setTaskView("active");}} style={{flex:1,background:activeList===key?SURFACE2:"transparent",border:activeList===key?`1px solid ${BORDER2}`:"1px solid transparent",color:activeList===key?TEXT1:TEXT3,borderRadius:6,padding:"8px 4px",cursor:"pointer",fontSize:isMobile?12:13,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:activeList===key?500:400,textAlign:"center"}}>{label} <span style={{fontSize:10,color:TEXT3}}>({listConfig[key].data.length})</span></button>))}
           </div>
           {activeList==="tasks"&&(
             <div style={{display:"flex",gap:0,marginBottom:16,borderBottom:`1px solid ${BORDER}`}}>
-              <button onClick={()=>setTaskView("active")} style={{background:"none",border:"none",borderBottom:taskView==="active"?`2px solid ${ORANGE}`:"2px solid transparent",color:taskView==="active"?TEXT1:TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'DM Sans',sans-serif",fontWeight:taskView==="active"?500:400,marginBottom:-1}}>Active <span style={{fontSize:11,color:TEXT3,marginLeft:4}}>({activeTasks.length})</span></button>
-              <button onClick={()=>setTaskView("complete")} style={{background:"none",border:"none",borderBottom:taskView==="complete"?`2px solid #4a9e60`:"2px solid transparent",color:taskView==="complete"?"#4a9e60":TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'DM Sans',sans-serif",fontWeight:taskView==="complete"?500:400,marginBottom:-1}}>Complete <span style={{fontSize:11,color:TEXT3,marginLeft:4}}>({completedTasks.length})</span></button>
+              <button onClick={()=>setTaskView("active")} style={{background:"none",border:"none",borderBottom:taskView==="active"?`2px solid ${ORANGE}`:"2px solid transparent",color:taskView==="active"?TEXT1:TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:taskView==="active"?500:400,marginBottom:-1}}>Active <span style={{fontSize:11,color:TEXT3,marginLeft:4}}>({activeTasks.length})</span></button>
+              <button onClick={()=>setTaskView("complete")} style={{background:"none",border:"none",borderBottom:taskView==="complete"?`2px solid #4a9e60`:"2px solid transparent",color:taskView==="complete"?"#4a9e60":TEXT3,padding:"8px 20px",cursor:"pointer",fontSize:13,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:taskView==="complete"?500:400,marginBottom:-1}}>Complete <span style={{fontSize:11,color:TEXT3,marginLeft:4}}>({completedTasks.length})</span></button>
             </div>
           )}
           <div style={{display:"flex",gap:8,marginBottom:10,flexWrap:"wrap"}}>
@@ -1658,7 +1656,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
           {activeList==="tasks"&&taskView==="active"&&(
             <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:16,alignItems:"center"}}>
               <span style={{fontSize:11,color:TEXT3}}>Channel:</span>
-              {["All",...CHANNELS].map(ch=><button key={ch} onClick={()=>setChannelFilter(ch)} style={{fontSize:11,color:channelFilter===ch?(ch==="All"?TEXT1:CHANNEL_COLORS[ch]||TEXT1):TEXT3,background:channelFilter===ch?SURFACE2:"transparent",border:`1px solid ${channelFilter===ch?(ch==="All"?BORDER2:CHANNEL_COLORS[ch]||BORDER2):BORDER}`,borderRadius:4,padding:"3px 9px",cursor:"pointer",fontFamily:"'DM Sans',sans-serif"}}>{ch}</button>)}
+              {["All",...CHANNELS].map(ch=><button key={ch} onClick={()=>setChannelFilter(ch)} style={{fontSize:11,color:channelFilter===ch?(ch==="All"?TEXT1:CHANNEL_COLORS[ch]||TEXT1):TEXT3,background:channelFilter===ch?SURFACE2:"transparent",border:`1px solid ${channelFilter===ch?(ch==="All"?BORDER2:CHANNEL_COLORS[ch]||BORDER2):BORDER}`,borderRadius:4,padding:"3px 9px",cursor:"pointer",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>{ch}</button>)}
             </div>
           )}
           {activeList==="tasks"&&taskView==="complete"&&completedTasks.length>0&&<div style={{fontSize:12,color:TEXT3,marginBottom:12,display:"flex",alignItems:"center",gap:6}}><span style={{color:"#4a9e60"}}>✓</span>{completedTasks.length} task{completedTasks.length!==1?"s":""} completed</div>}
@@ -1705,13 +1703,13 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
         <div style={{padding:pad}}>
           <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",marginBottom:20}}>
             <div>
-              <div style={{fontFamily:"'Playfair Display',serif",fontSize:isMobile?20:22,marginBottom:4,color:TEXT1}}>Team Overview</div>
+              <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?20:22,marginBottom:4,color:TEXT1}}>Team Overview</div>
               <div style={{fontSize:12,color:TEXT3}}>{members.length} members · {tasks.length} tasks · {completedTasks.length} complete</div>
             </div>
             {currentUser.role==="Admin"&&<OrangeBtn onClick={()=>setShowInvite(true)} style={{padding:"8px 16px",fontSize:13,whiteSpace:"nowrap"}}>+ Invite Member</OrangeBtn>}
           </div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:8,marginBottom:24}}>
-            {Object.entries(STATUS_COLORS).map(([s,c])=>{ const count=tasks.filter(t=>t.status===s).length; return <div key={s} style={{background:SURFACE,border:`1px solid ${c.border}`,borderRadius:8,padding:"12px 14px"}}><div style={{fontSize:10,color:c.text,textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:4,fontWeight:500}}>{s}</div><div style={{fontSize:24,fontWeight:500,color:c.text,fontFamily:"'Playfair Display',serif"}}>{count}</div></div>; })}
+            {Object.entries(STATUS_COLORS).map(([s,c])=>{ const count=tasks.filter(t=>t.status===s).length; return <div key={s} style={{background:SURFACE,border:`1px solid ${c.border}`,borderRadius:8,padding:"12px 14px"}}><div style={{fontSize:10,color:c.text,textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:4,fontWeight:500}}>{s}</div><div style={{fontSize:24,fontWeight:500,color:c.text,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>{count}</div></div>; })}
           </div>
           <div style={{display:"flex",flexDirection:"column",gap:12}}>
             {memberStats.map(m=>(
@@ -1724,15 +1722,15 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                   <div style={{flex:1}}><div style={{fontWeight:500,fontSize:15,color:TEXT1,display:"flex",alignItems:"center",gap:6}}>{m.name}{m.id===currentUser.id&&<span style={{fontSize:10,color:ORANGE,border:`1px solid ${ORANGE}44`,borderRadius:4,padding:"1px 5px"}}>You</span>}</div>
                     <div style={{display:"flex",alignItems:"center",gap:8,marginTop:2}}>
                       {currentUser.role==="Admin"&&m.id!==currentUser.id
-                        ?<select value={m.role} onChange={async e=>{ const newRole=e.target.value; await supabase.from("members").update({role:newRole}).eq("id",m.id); setMembers(prev=>prev.map(x=>x.id===m.id?{...x,role:newRole}:x)); }} style={{background:SURFACE2,border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:5,padding:"2px 6px",fontSize:12,fontFamily:"'DM Sans',sans-serif",cursor:"pointer",outline:"none"}}>
+                        ?<select value={m.role} onChange={async e=>{ const newRole=e.target.value; await supabase.from("members").update({role:newRole}).eq("id",m.id); setMembers(prev=>prev.map(x=>x.id===m.id?{...x,role:newRole}:x)); }} style={{background:SURFACE2,border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:5,padding:"2px 6px",fontSize:12,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",cursor:"pointer",outline:"none"}}>
                             {["Admin","Manager","Member","Contractor"].map(r=><option key={r}>{r}</option>)}
                           </select>
                         :<span style={{fontSize:12,color:TEXT3}}>{m.role}</span>
                       }
                       {m.email&&<span style={{fontSize:12,color:TEXT3}}>· {m.email}</span>}
                     </div>
-                    {m.id!==currentUser.id&&currentUser.role==="Admin"&&<button onClick={async(e)=>{ e.stopPropagation(); if(!window.confirm(`Remove ${m.name} from the team? This cannot be undone.`)) return; await supabase.from("members").delete().eq("id",m.id); setMembers(prev=>prev.filter(x=>x.id!==m.id)); }} style={{background:"none",border:"1px solid #3a1818",color:"#a05050",borderRadius:5,padding:"2px 8px",cursor:"pointer",fontSize:11,fontFamily:"'DM Sans',sans-serif",marginTop:4,display:"inline-block"}}>Remove</button>}</div>
-                  <div style={{textAlign:"right"}}><div style={{fontSize:22,fontWeight:600,color:TEXT1,fontFamily:"'Playfair Display',serif"}}>{m.total}</div><div style={{fontSize:10,color:TEXT3}}>tasks</div></div>
+                    {m.id!==currentUser.id&&currentUser.role==="Admin"&&<button onClick={async(e)=>{ e.stopPropagation(); if(!window.confirm(`Remove ${m.name} from the team? This cannot be undone.`)) return; await supabase.from("members").delete().eq("id",m.id); setMembers(prev=>prev.filter(x=>x.id!==m.id)); }} style={{background:"none",border:"1px solid #3a1818",color:"#a05050",borderRadius:5,padding:"2px 8px",cursor:"pointer",fontSize:11,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",marginTop:4,display:"inline-block"}}>Remove</button>}</div>
+                  <div style={{textAlign:"right"}}><div style={{fontSize:22,fontWeight:600,color:TEXT1,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>{m.total}</div><div style={{fontSize:10,color:TEXT3}}>tasks</div></div>
                 </div>
                 {m.total>0&&<div style={{marginBottom:10}}><ProgressBar value={Math.round(((m.byStatus["Complete"]||0)/m.total)*100)}/></div>}
                 <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:m.tasks.length?10:0}}>
@@ -1757,7 +1755,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
       {/* POST MODAL */}
       {postModal&&(
         <ModalOverlay onClose={()=>setPostModal(null)} isMobile={isMobile}>
-          <div style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:4,color:TEXT1}}>{postModal.editId?"Edit Post":"New Post"}</div>
+          <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:20,marginBottom:4,color:TEXT1}}>{postModal.editId?"Edit Post":"New Post"}</div>
           <div style={{fontSize:13,color:TEXT3,marginBottom:18}}>{MONTHS[contentMonth]} {postModal.day}, {contentYear}</div>
           <CarouselUploader images={postImages} setImages={setPostImages} uploadImage={uploadImage}/>
           <FL>Platform</FL>
@@ -1773,7 +1771,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                 <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:8}}>
                   {socialAccounts.filter(a=>a.platform===postForm.platform).map(a=>(
                     <button key={a.id} onClick={()=>setPostForm(f=>({...f,account_id:a.id,account_handle:a.handle}))}
-                      style={{fontSize:12,color:postForm.account_id===a.id?PLATFORM_COLORS[postForm.platform]:TEXT2,background:postForm.account_id===a.id?`${PLATFORM_COLORS[postForm.platform]}22`:SURFACE2,border:`1px solid ${postForm.account_id===a.id?PLATFORM_COLORS[postForm.platform]:BORDER}`,borderRadius:6,padding:"4px 10px",cursor:"pointer",fontFamily:"'DM Sans',sans-serif"}}>
+                      style={{fontSize:12,color:postForm.account_id===a.id?PLATFORM_COLORS[postForm.platform]:TEXT2,background:postForm.account_id===a.id?`${PLATFORM_COLORS[postForm.platform]}22`:SURFACE2,border:`1px solid ${postForm.account_id===a.id?PLATFORM_COLORS[postForm.platform]:BORDER}`,borderRadius:6,padding:"4px 10px",cursor:"pointer",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>
                       @{a.handle}{a.label?` · ${a.label}`:""}
                     </button>
                   ))}
@@ -1781,13 +1779,13 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
               )}
               <input value={postForm.account_handle} onChange={e=>setPostForm(f=>({...f,account_handle:e.target.value,account_id:""}))} placeholder={`@handle (or select above)`} style={{...inputStyle,fontSize:13}}/>
             </div>
-            <button onClick={()=>setShowAccountManager(true)} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT3,borderRadius:6,padding:"11px 12px",cursor:"pointer",fontSize:12,fontFamily:"'DM Sans',sans-serif",whiteSpace:"nowrap",flexShrink:0}}
+            <button onClick={()=>setShowAccountManager(true)} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT3,borderRadius:6,padding:"11px 12px",cursor:"pointer",fontSize:12,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",whiteSpace:"nowrap",flexShrink:0}}
               onMouseEnter={e=>{e.currentTarget.style.borderColor=ORANGE;e.currentTarget.style.color=ORANGE;}}
               onMouseLeave={e=>{e.currentTarget.style.borderColor=BORDER;e.currentTarget.style.color=TEXT3;}}
             >Manage</button>
           </div>
           <FL>Caption</FL>
-          <textarea value={postForm.caption} onChange={e=>setPostForm(f=>({...f,caption:e.target.value}))} placeholder="Write your caption..." rows={3} style={{width:"100%",background:BG,border:`1px solid ${BORDER}`,borderRadius:8,color:TEXT1,fontSize:14,padding:"11px 13px",resize:"vertical",fontFamily:"'DM Sans',sans-serif",outline:"none",boxSizing:"border-box",lineHeight:1.6,marginBottom:14}}/>
+          <textarea value={postForm.caption} onChange={e=>setPostForm(f=>({...f,caption:e.target.value}))} placeholder="Write your caption..." rows={3} style={{width:"100%",background:BG,border:`1px solid ${BORDER}`,borderRadius:8,color:TEXT1,fontSize:14,padding:"11px 13px",resize:"vertical",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",outline:"none",boxSizing:"border-box",lineHeight:1.6,marginBottom:14}}/>
           <FL>Link to Campaign</FL>
           <select value={postForm.campaign_id} onChange={e=>setPostForm(f=>({...f,campaign_id:e.target.value}))} style={{...inputStyle,marginBottom:12}}>
             <option value="">— None —</option>
@@ -1813,7 +1811,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
       {/* EVENT MODAL */}
       {eventModal&&(
         <ModalOverlay onClose={()=>setEventModal(null)} isMobile={isMobile}>
-          <div style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:18,color:TEXT1}}>{eventModal.editId?"Edit Event":"New Event"}</div>
+          <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:20,marginBottom:18,color:TEXT1}}>{eventModal.editId?"Edit Event":"New Event"}</div>
           <FL>Event Title</FL><input value={eventForm.title} onChange={e=>setEventForm(f=>({...f,title:e.target.value}))} placeholder="e.g. SHOT Show 2026" style={{...inputStyle,marginBottom:14}}/>
           <FL>Event Type</FL>
           <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:16}}>{eventTypes.map(t=>{ const c=t.color; return <button key={t.id} onClick={()=>setEventForm(f=>({...f,event_type:t.name}))} style={{background:eventForm.event_type===t.name?`${c}22`:"transparent",border:`1px solid ${eventForm.event_type===t.name?c:BORDER}`,color:eventForm.event_type===t.name?c:TEXT3,borderRadius:6,padding:"6px 12px",fontSize:13,cursor:"pointer"}}>{t.name}</button>; })}</div>
@@ -1826,7 +1824,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
             {members.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}
           </select>
           <FL>Description</FL>
-          <textarea value={eventForm.description} onChange={e=>setEventForm(f=>({...f,description:e.target.value}))} placeholder="Notes, booth number, contacts..." rows={3} style={{width:"100%",background:BG,border:`1px solid ${BORDER}`,borderRadius:8,color:TEXT1,fontSize:14,padding:"11px 13px",resize:"vertical",fontFamily:"'DM Sans',sans-serif",outline:"none",boxSizing:"border-box",lineHeight:1.6,marginBottom:20}}/>
+          <textarea value={eventForm.description} onChange={e=>setEventForm(f=>({...f,description:e.target.value}))} placeholder="Notes, booth number, contacts..." rows={3} style={{width:"100%",background:BG,border:`1px solid ${BORDER}`,borderRadius:8,color:TEXT1,fontSize:14,padding:"11px 13px",resize:"vertical",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",outline:"none",boxSizing:"border-box",lineHeight:1.6,marginBottom:20}}/>
           <MA onCancel={()=>setEventModal(null)} onSave={saveEvent} onDelete={eventModal.editId?()=>deleteEvent(eventModal.editId):null} saveLabel={eventModal.editId?"Save Changes":"Add Event"} isMobile={isMobile}/>
         </ModalOverlay>
       )}
@@ -1834,7 +1832,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
       {/* ITEM MODAL */}
       {itemModal&&(
         <ModalOverlay onClose={()=>setItemModal(null)} isMobile={isMobile}>
-          <div style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:18,color:TEXT1}}>{itemModal.editId?"Edit":"New"} {listConfig[itemModal.type].label.slice(0,-1)}</div>
+          <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:20,marginBottom:18,color:TEXT1}}>{itemModal.editId?"Edit":"New"} {listConfig[itemModal.type].label.slice(0,-1)}</div>
           <FL>Name</FL><input value={itemForm.name||""} onChange={e=>setItemForm(f=>({...f,name:e.target.value}))} placeholder="Name..." style={{...inputStyle,marginBottom:14}}/>
           <FL>Status</FL><select value={itemForm.status||"Not Started"} onChange={e=>setItemForm(f=>({...f,status:e.target.value}))} style={{...inputStyle,marginBottom:12}}>{Object.keys(STATUS_COLORS).map(s=><option key={s} value={s}>{s}</option>)}</select>
           {itemModal.type!=="programs"&&<><FL>Priority</FL><select value={itemForm.priority||"Medium"} onChange={e=>setItemForm(f=>({...f,priority:e.target.value}))} style={{...inputStyle,marginBottom:12}}>{Object.keys(PRIORITY_COLORS).map(p=><option key={p} value={p}>{p}</option>)}</select></>}
@@ -1842,8 +1840,8 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
           {itemModal.type==="tasks"&&(<>
             <FL>Channel</FL>
             <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:14}}>
-              <button onClick={()=>setItemForm(f=>({...f,channel:""}))} style={{fontSize:12,color:!itemForm.channel?TEXT1:TEXT3,background:!itemForm.channel?SURFACE2:"transparent",border:`1px solid ${!itemForm.channel?BORDER2:BORDER}`,borderRadius:5,padding:"5px 10px",cursor:"pointer",fontFamily:"'DM Sans',sans-serif"}}>None</button>
-              {CHANNELS.map(ch=>{ const c=CHANNEL_COLORS[ch]; return <button key={ch} onClick={()=>setItemForm(f=>({...f,channel:ch}))} style={{fontSize:12,color:itemForm.channel===ch?c:TEXT3,background:itemForm.channel===ch?`${c}22`:"transparent",border:`1px solid ${itemForm.channel===ch?c:BORDER}`,borderRadius:5,padding:"5px 10px",cursor:"pointer",fontFamily:"'DM Sans',sans-serif"}}>{ch}</button>; })}
+              <button onClick={()=>setItemForm(f=>({...f,channel:""}))} style={{fontSize:12,color:!itemForm.channel?TEXT1:TEXT3,background:!itemForm.channel?SURFACE2:"transparent",border:`1px solid ${!itemForm.channel?BORDER2:BORDER}`,borderRadius:5,padding:"5px 10px",cursor:"pointer",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>None</button>
+              {CHANNELS.map(ch=>{ const c=CHANNEL_COLORS[ch]; return <button key={ch} onClick={()=>setItemForm(f=>({...f,channel:ch}))} style={{fontSize:12,color:itemForm.channel===ch?c:TEXT3,background:itemForm.channel===ch?`${c}22`:"transparent",border:`1px solid ${itemForm.channel===ch?c:BORDER}`,borderRadius:5,padding:"5px 10px",cursor:"pointer",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>{ch}</button>; })}
             </div>
             <FL>Campaign (optional)</FL><select value={itemForm.campaign_id||""} onChange={e=>setItemForm(f=>({...f,campaign_id:e.target.value}))} style={{...inputStyle,marginBottom:12}}><option value="">— None —</option>{campaigns.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select>
             <FL>Assign To</FL>
@@ -1852,7 +1850,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
                 const selected=itemFormAssignees.includes(m.id);
                 return(
                   <button key={m.id} onClick={()=>setItemFormAssignees(prev=>selected?prev.filter(id=>id!==m.id):[...prev,m.id])}
-                    style={{display:"flex",alignItems:"center",gap:6,background:selected?`${m.color}22`:SURFACE2,border:`1px solid ${selected?m.color:BORDER}`,borderRadius:8,padding:"6px 12px",cursor:"pointer",fontFamily:"'DM Sans',sans-serif",fontSize:13,color:selected?m.color:TEXT2}}
+                    style={{display:"flex",alignItems:"center",gap:6,background:selected?`${m.color}22`:SURFACE2,border:`1px solid ${selected?m.color:BORDER}`,borderRadius:8,padding:"6px 12px",cursor:"pointer",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:13,color:selected?m.color:TEXT2}}
                   >
                     <Avatar name={m.name} color={m.color} size={18}/>
                     {m.name.split(" ")[0]}
@@ -1865,7 +1863,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
             <FL>Due Date</FL><input type="date" value={itemForm.due_date||""} onChange={e=>setItemForm(f=>({...f,due_date:e.target.value}))} style={{...inputStyle,colorScheme:"dark",marginBottom:12}}/>
           </>)}
           <FL>Description</FL>
-          <textarea value={itemForm.description||""} onChange={e=>setItemForm(f=>({...f,description:e.target.value}))} placeholder="Optional notes..." rows={3} style={{width:"100%",background:BG,border:`1px solid ${BORDER}`,borderRadius:8,color:TEXT1,fontSize:14,padding:"11px 13px",resize:"vertical",fontFamily:"'DM Sans',sans-serif",outline:"none",boxSizing:"border-box",lineHeight:1.6,marginBottom:20}}/>
+          <textarea value={itemForm.description||""} onChange={e=>setItemForm(f=>({...f,description:e.target.value}))} placeholder="Optional notes..." rows={3} style={{width:"100%",background:BG,border:`1px solid ${BORDER}`,borderRadius:8,color:TEXT1,fontSize:14,padding:"11px 13px",resize:"vertical",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",outline:"none",boxSizing:"border-box",lineHeight:1.6,marginBottom:20}}/>
           {itemModal.type==="tasks"&&itemModal.editId&&<div style={{borderTop:`1px solid ${BORDER}`,paddingTop:20,marginBottom:4}}><SubtaskPanel taskId={itemModal.editId}/></div>}
           {itemModal.type==="tasks"&&!itemModal.editId&&<div style={{fontSize:12,color:TEXT3,marginBottom:20,fontStyle:"italic"}}>Save the task first to add steps.</div>}
           <MA onCancel={()=>setItemModal(null)} onSave={saveItem} onDelete={itemModal.editId?deleteItem:null} saveLabel={itemModal.editId?"Save Changes":`Create ${listConfig[itemModal.type].label.slice(0,-1)}`} isMobile={isMobile}/>
@@ -1875,7 +1873,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
       {isMobile&&(
         <div style={{position:"fixed",bottom:0,left:0,right:0,background:SURFACE,borderTop:`1px solid ${BORDER}`,display:"flex",zIndex:20}}>
           {tabs.map(([id,label])=>(
-            <button key={id} onClick={()=>setTab(id)} style={{flex:1,background:"none",border:"none",borderTop:tab===id?`2px solid ${ORANGE}`:"2px solid transparent",color:tab===id?ORANGE:TEXT3,padding:"10px 4px 8px",cursor:"pointer",fontSize:11,fontFamily:"'DM Sans',sans-serif",fontWeight:tab===id?500:400,display:"flex",flexDirection:"column",alignItems:"center",gap:2}}>
+            <button key={id} onClick={()=>setTab(id)} style={{flex:1,background:"none",border:"none",borderTop:tab===id?`2px solid ${ORANGE}`:"2px solid transparent",color:tab===id?ORANGE:TEXT3,padding:"10px 4px 8px",cursor:"pointer",fontSize:11,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:tab===id?500:400,display:"flex",flexDirection:"column",alignItems:"center",gap:2}}>
               <span style={{fontSize:18}}>{id==="content"?"📅":id==="events"?"🗓️":id==="tasks"?"✅":"👥"}</span>{label}
             </button>
           ))}
@@ -1892,7 +1890,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
       {/* NOTE MODAL */}
       {noteModal&&(
         <ModalOverlay onClose={()=>setNoteModal(null)} isMobile={isMobile}>
-          <div style={{fontFamily:"'Playfair Display',serif",fontSize:20,marginBottom:4,color:TEXT1}}>
+          <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:20,marginBottom:4,color:TEXT1}}>
             {noteModal.existing?"Edit Note":"Add Note"}
           </div>
           <div style={{fontSize:13,color:TEXT3,marginBottom:20}}>{noteModal.ds}</div>
@@ -1903,11 +1901,11 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
             placeholder="e.g. Product lifestyle shot — Wingman SBR, outdoor setting"
             rows={4}
             autoFocus
-            style={{width:"100%",background:BG,border:`1px solid ${BORDER}`,borderRadius:8,color:TEXT1,fontSize:14,padding:"11px 13px",resize:"vertical",fontFamily:"'DM Sans',sans-serif",outline:"none",boxSizing:"border-box",lineHeight:1.6,marginBottom:20}}
+            style={{width:"100%",background:BG,border:`1px solid ${BORDER}`,borderRadius:8,color:TEXT1,fontSize:14,padding:"11px 13px",resize:"vertical",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",outline:"none",boxSizing:"border-box",lineHeight:1.6,marginBottom:20}}
           />
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
             {noteModal.existing
-              ?<button onClick={deleteNote} style={{background:"#1f1010",border:"1px solid #3a1818",color:"#a05050",borderRadius:8,padding:"10px 16px",cursor:"pointer",fontSize:14,fontFamily:"'DM Sans',sans-serif"}}>Delete Note</button>
+              ?<button onClick={deleteNote} style={{background:"#1f1010",border:"1px solid #3a1818",color:"#a05050",borderRadius:8,padding:"10px 16px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Delete Note</button>
               :<div/>
             }
             <div style={{display:"flex",gap:8}}>
