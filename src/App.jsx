@@ -1202,27 +1202,27 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
     <div style={{minHeight:"100vh",background:BG,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",color:TEXT1,paddingBottom:isMobile?70:0}}>
 
       {/* Header */}
-      <div style={{borderBottom:`1px solid ${BORDER}`,padding:isMobile?"0 16px":"0 40px",display:"flex",alignItems:"center",justifyContent:"space-between",background:SURFACE,position:"sticky",top:0,zIndex:20,height:52}}>
+      <div style={{borderBottom:"3px solid #4a6b4f",padding:isMobile?"0 16px":"0 40px",display:"flex",alignItems:"center",justifyContent:"space-between",background:"#141815",position:"sticky",top:0,zIndex:20,height:52}}>
         <div style={{display:"flex",alignItems:"center",gap:8}}>
-          <div style={{width:3,height:20,background:ORANGE,borderRadius:2}}/>
-          <span style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?14:17,color:TEXT1}}>{isMobile?"Task Manager":<>Sales & Marketing <span style={{color:ORANGE}}>Task Manager</span></>}</span>
+          <div style={{width:6,height:22,background:"#6b8f71"}}/>
+          <span style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?14:16,fontWeight:800,letterSpacing:"0.06em",textTransform:"uppercase",color:"#f2f5f2"}}>{isMobile?"Task Manager":<>Sales & Marketing <span style={{color:"#8aae91"}}>Task Manager</span></>}</span>
         </div>
-        {!isMobile&&<div style={{display:"flex"}}>{tabs.map(([id,label])=><button key={id} onClick={()=>setTab(id)} style={{background:"none",border:"none",borderBottom:tab===id?`2px solid ${ORANGE}`:"2px solid transparent",color:tab===id?TEXT1:TEXT3,padding:"0 18px",cursor:"pointer",fontSize:13,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:tab===id?500:400,height:52}}>{id==="content"?"Content Calendar":id==="events"?"Events & Deadlines":label}</button>)}</div>}
+        {!isMobile&&<div style={{display:"flex"}}>{tabs.map(([id,label])=><button key={id} onClick={()=>setTab(id)} style={{background:tab===id?"#4a6b4f":"transparent",border:"none",color:tab===id?"#fff":"#9fb0a3",padding:"0 20px",cursor:"pointer",fontSize:12,letterSpacing:"0.08em",textTransform:"uppercase",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:800,height:52}}>{id==="content"?"Content Calendar":id==="events"?"Events & Deadlines":label}</button>)}</div>}
         <div style={{display:"flex",alignItems:"center",gap:8}}>
           <button onClick={()=>setShowProfile(true)} style={{display:"flex",alignItems:"center",gap:6,background:"none",border:"none",cursor:"pointer",padding:0}}>
             <Avatar name={currentUser.name} color={currentUser.color} size={26}/>
-            {!isMobile&&<div style={{textAlign:"left"}}><div style={{fontSize:13,fontWeight:500,color:TEXT1}}>{currentUser.name}</div><div style={{fontSize:11,color:TEXT2}}>{currentUser.email||"Add email"}</div></div>}
+            {!isMobile&&<div style={{textAlign:"left"}}><div style={{fontSize:13,fontWeight:700,color:"#f2f5f2"}}>{currentUser.name}</div><div style={{fontSize:11,color:"#9fb0a3"}}>{currentUser.email||"Add email"}</div></div>}
           </button>
-          {!isMobile&&<button onClick={onLogout} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT3,borderRadius:6,padding:"5px 10px",cursor:"pointer",fontSize:11,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",marginLeft:4}}>Sign Out</button>}
-          {isMobile&&<button onClick={()=>setMenuOpen(v=>!v)} style={{background:"none",border:`1px solid ${BORDER}`,color:TEXT2,borderRadius:6,padding:"5px 10px",cursor:"pointer",fontSize:18,lineHeight:1}}>☰</button>}
+          {!isMobile&&<button onClick={onLogout} style={{background:"none",border:"1px solid #4a6b4f",color:"#cfe0d2",borderRadius:2,padding:"6px 12px",cursor:"pointer",fontSize:11,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",marginLeft:4}}>Sign Out</button>}
+          {isMobile&&<button onClick={()=>setMenuOpen(v=>!v)} style={{background:"none",border:"1px solid #4a6b4f",color:"#cfe0d2",borderRadius:2,padding:"5px 10px",cursor:"pointer",fontSize:18,lineHeight:1}}>☰</button>}
         </div>
       </div>
 
       {isMobile&&menuOpen&&(
-        <div style={{position:"fixed",top:52,right:0,left:0,background:SURFACE,borderBottom:`1px solid ${BORDER}`,zIndex:19,padding:"8px 0"}}>
-          {[["content","Content Calendar"],["events","Events & Deadlines"],["tasks","Task Manager"],["team","Team"]].map(([id,label])=>(<button key={id} onClick={()=>{setTab(id);setMenuOpen(false);}} style={{width:"100%",background:tab===id?SURFACE2:"transparent",border:"none",borderLeft:tab===id?`3px solid ${ORANGE}`:"3px solid transparent",color:tab===id?TEXT1:TEXT2,padding:"14px 20px",cursor:"pointer",fontSize:15,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",textAlign:"left",display:"block"}}>{label}</button>))}
-          <div style={{borderTop:`1px solid ${BORDER}`,margin:"8px 0"}}/>
-          <button onClick={()=>{onLogout();setMenuOpen(false);}} style={{width:"100%",background:"transparent",border:"none",color:TEXT3,padding:"12px 20px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",textAlign:"left"}}>Sign Out</button>
+        <div style={{position:"fixed",top:55,right:0,left:0,background:"#141815",borderBottom:"3px solid #4a6b4f",zIndex:19,padding:"8px 0"}}>
+          {[["content","Content Calendar"],["events","Events & Deadlines"],["tasks","Task Manager"],["team","Team"]].map(([id,label])=>(<button key={id} onClick={()=>{setTab(id);setMenuOpen(false);}} style={{width:"100%",background:tab===id?"#4a6b4f":"transparent",border:"none",color:tab===id?"#fff":"#cfe0d2",padding:"14px 20px",cursor:"pointer",fontSize:14,fontWeight:800,letterSpacing:"0.06em",textTransform:"uppercase",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",textAlign:"left",display:"block"}}>{label}</button>))}
+          <div style={{borderTop:"1px solid #2a322c",margin:"8px 0"}}/>
+          <button onClick={()=>{onLogout();setMenuOpen(false);}} style={{width:"100%",background:"transparent",border:"none",color:"#9fb0a3",padding:"12px 20px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",textAlign:"left"}}>Sign Out</button>
         </div>
       )}
 
