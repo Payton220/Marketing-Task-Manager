@@ -638,14 +638,9 @@ function AuthScreen({onAuth}){
 
   return(
     <div style={{minHeight:"100vh",background:BG,display:"flex",alignItems:"center",justifyContent:"center",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",padding:"20px 16px"}}>
-      <div style={{width:"100%",maxWidth:420,background:SURFACE,border:`1px solid ${BORDER}`,borderRadius:14,padding:isMobile?"24px 20px":40,boxShadow:"0 24px 80px #00000099"}}>
-        <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:20}}>
-          <div style={{width:4,height:32,background:ORANGE,borderRadius:2}}/>
-          <div>
-            <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?18:22,color:TEXT1,lineHeight:1.2,fontWeight:800,letterSpacing:"0.12em"}}>HOLU <span style={{color:ORANGE}}>APP</span></div>
-          </div>
-        </div>
-        <div style={{fontSize:11,color:TEXT3,marginBottom:24,letterSpacing:"0.1em",textTransform:"uppercase"}}>Team Access</div>
+      <div style={{width:"100%",maxWidth:420,background:SURFACE,border:`1px solid ${BORDER}`,borderRadius:14,padding:isMobile?"24px 20px":40,boxShadow:"0 12px 40px #00000022"}}>
+        <div style={{textAlign:"center",marginBottom:12}}><img src="/logo.png" alt="Holu App" style={{width:"100%",maxWidth:300,height:"auto"}}/></div>
+        <div style={{fontSize:11,color:TEXT3,marginBottom:24,letterSpacing:"0.1em",textTransform:"uppercase",textAlign:"center"}}>Team Access</div>
 
         {msg&&<div style={{fontSize:13,color:"#2f7d45",background:"#e1f1e588",border:"1px solid #b4d9bc",borderRadius:8,padding:"10px 14px",marginBottom:16}}>{msg}</div>}
         {err&&<div style={{fontSize:13,color:"#a85f14",background:"#fbf1cf88",border:"1px solid #e3c79c",borderRadius:8,padding:"10px 14px",marginBottom:16}}>{err}</div>}
@@ -859,7 +854,7 @@ function exportCalendarPDF(year,month,posts,postImagesMap,campaigns,calendarNote
 
 function MainApp({currentUser,setCurrentUser,onLogout}){
   const isMobile=useIsMobile();
-  const [tab,setTab]=useState("content");
+  const [tab,setTab]=useState("home");
   const [programs,setPrograms]=useState([]);
   const [campaigns,setCampaigns]=useState([]);
   const [tasks,setTasks]=useState([]);
@@ -1150,8 +1145,28 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
 
   if(loading) return <div style={{minHeight:"100vh",background:BG,display:"flex",alignItems:"center",justifyContent:"center",color:TEXT3,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"}}>Loading...</div>;
 
-  const tabs=[["content","Calendar"],["events","Events"],["tasks","Tasks"],["team","Team"]];
+  const tabs=[["home","Home"],["content","Calendar"],["events","Events"],["tasks","Tasks"],["team","Team"]];
   const pad=isMobile?"16px":"32px 40px";
+
+  // ── Home dashboard data ──────────────────────────────────────────────────
+  const todayStr=mkDate(today.getFullYear(),today.getMonth(),today.getDate());
+  const fmtDay=(ds)=>ds?new Date(ds+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}):"";
+  const addDaysStr=(n)=>{ const d=new Date(today); d.setDate(d.getDate()+n); return mkDate(d.getFullYear(),d.getMonth(),d.getDate()); };
+  const weekEndStr=addDaysStr(6);
+  const myOpenTasks=tasks.filter(t=>t.status!=="Complete"&&(t.assignee_id===currentUser.id||(taskAssignees[t.id]||[]).includes(currentUser.id))).sort((a,b)=>(a.due_date||"9999")<(b.due_date||"9999")?-1:1);
+  const myOverdue=myOpenTasks.filter(t=>t.due_date&&t.due_date<todayStr);
+  const weekPosts=posts.filter(p=>p.post_date>=todayStr&&p.post_date<=weekEndStr).sort((a,b)=>a.post_date<b.post_date?-1:1);
+  const upcomingEvents=events.filter(e=>(e.end_date||e.event_date)>=todayStr).sort((a,b)=>a.event_date<b.event_date?-1:1);
+  const events30=upcomingEvents.filter(e=>e.event_date<=addDaysStr(30)).length;
+  const greeting=today.getHours()<12?"Good morning":today.getHours()<18?"Good afternoon":"Good evening";
+  const completeMyTask=async(t)=>{ const{data}=await supabase.from("tasks").update({status:"Complete"}).eq("id",t.id).select().single(); if(data) setTasks(ts=>ts.map(x=>x.id===t.id?data:x)); };
+  const quickNewPost=()=>openAddPost(today.getDate(),today.getMonth(),today.getFullYear());
+  const quickNewTask=()=>{ setItemModal({type:"tasks"}); setItemForm({name:"",status:"Not Started",priority:"Medium",campaign_id:"",due_date:"",description:"",channel:""}); setItemFormAssignees([currentUser.id]); };
+  const quickNewEvent=()=>{ setEventModal({day:today.getDate()}); setEventForm({title:"",event_date:todayStr,end_date:"",location:"",description:"",event_type:eventTypes[0]?.name||"",assignee_id:""}); };
+  const CARD={background:SURFACE,border:`1px solid ${BORDER}`,borderRadius:10,padding:18};
+  const HEAD={fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:800,fontSize:13,color:TEXT1,textTransform:"uppercase",letterSpacing:"0.08em"};
+  const LINK={background:"none",border:"none",color:ORANGE,cursor:"pointer",fontSize:12,fontWeight:700,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif"};
+  const isNewWorkspace=programs.length===0&&socialAccounts.length===0&&posts.length===0&&tasks.length===0;
 
   const renderCalendar=(year,month,onPrev,onNext,getDayItems,renderDayItem,onAddItem,extraHeader)=>{
     const daysInMonth=getDaysInMonth(year,month);
@@ -1202,8 +1217,8 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
 
       {/* Header */}
       <div style={{borderBottom:"3px solid #4a6b4f",padding:isMobile?"0 16px":"0 40px",display:"flex",alignItems:"center",justifyContent:"space-between",background:"#141815",position:"sticky",top:0,zIndex:20,height:52}}>
-        <div style={{display:"flex",alignItems:"center",gap:8}}>
-          <div style={{width:6,height:22,background:"#6b8f71"}}/>
+        <div onClick={()=>setTab("home")} title="Home" style={{display:"flex",alignItems:"center",gap:10,cursor:"pointer"}}>
+          <img src="/favicon.png" alt="" style={{width:34,height:34,display:"block"}}/>
           <span style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?14:16,fontWeight:800,letterSpacing:"0.06em",textTransform:"uppercase",color:"#f2f5f2"}}>Holu <span style={{color:"#8aae91"}}>App</span></span>
         </div>
         {!isMobile&&<div style={{display:"flex"}}>{tabs.map(([id,label])=><button key={id} onClick={()=>setTab(id)} style={{background:tab===id?"#4a6b4f":"transparent",border:"none",color:tab===id?"#fff":"#9fb0a3",padding:"0 20px",cursor:"pointer",fontSize:12,letterSpacing:"0.08em",textTransform:"uppercase",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:800,height:52}}>{id==="content"?"Content Calendar":id==="events"?"Events & Deadlines":label}</button>)}</div>}
@@ -1219,9 +1234,120 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
 
       {isMobile&&menuOpen&&(
         <div style={{position:"fixed",top:55,right:0,left:0,background:"#141815",borderBottom:"3px solid #4a6b4f",zIndex:19,padding:"8px 0"}}>
-          {[["content","Content Calendar"],["events","Events & Deadlines"],["tasks","Task Manager"],["team","Team"]].map(([id,label])=>(<button key={id} onClick={()=>{setTab(id);setMenuOpen(false);}} style={{width:"100%",background:tab===id?"#4a6b4f":"transparent",border:"none",color:tab===id?"#fff":"#cfe0d2",padding:"14px 20px",cursor:"pointer",fontSize:14,fontWeight:800,letterSpacing:"0.06em",textTransform:"uppercase",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",textAlign:"left",display:"block"}}>{label}</button>))}
+          {[["home","Home"],["content","Content Calendar"],["events","Events & Deadlines"],["tasks","Task Manager"],["team","Team"]].map(([id,label])=>(<button key={id} onClick={()=>{setTab(id);setMenuOpen(false);}} style={{width:"100%",background:tab===id?"#4a6b4f":"transparent",border:"none",color:tab===id?"#fff":"#cfe0d2",padding:"14px 20px",cursor:"pointer",fontSize:14,fontWeight:800,letterSpacing:"0.06em",textTransform:"uppercase",fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",textAlign:"left",display:"block"}}>{label}</button>))}
           <div style={{borderTop:"1px solid #2a322c",margin:"8px 0"}}/>
           <button onClick={()=>{onLogout();setMenuOpen(false);}} style={{width:"100%",background:"transparent",border:"none",color:"#9fb0a3",padding:"12px 20px",cursor:"pointer",fontSize:14,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",textAlign:"left"}}>Sign Out</button>
+        </div>
+      )}
+
+
+      {/* HOME */}
+      {tab==="home"&&(
+        <div style={{padding:pad,paddingBottom:isMobile?90:32,maxWidth:1200,margin:"0 auto"}}>
+          <div style={{display:"flex",alignItems:isMobile?"flex-start":"flex-end",justifyContent:"space-between",flexDirection:isMobile?"column":"row",gap:14,marginBottom:22}}>
+            <div>
+              <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:isMobile?24:30,fontWeight:800,color:TEXT1,letterSpacing:"-0.01em"}}>{greeting}, {(currentUser.name||"there").split(" ")[0]}</div>
+              <div style={{fontSize:13,color:TEXT2,marginTop:4}}>{today.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"})}</div>
+            </div>
+            <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+              <OrangeBtn onClick={quickNewPost}>+ Post</OrangeBtn>
+              <OrangeBtn onClick={quickNewTask}>+ Task</OrangeBtn>
+              <OrangeBtn onClick={quickNewEvent}>+ Event</OrangeBtn>
+            </div>
+          </div>
+
+          <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr 1fr":"repeat(4,1fr)",gap:12,marginBottom:20}}>
+            {[["My open tasks",myOpenTasks.length,TEXT1,"tasks"],["Overdue",myOverdue.length,myOverdue.length?"#c43030":TEXT1,"tasks"],["Posts this week",weekPosts.length,TEXT1,"content"],["Events, next 30 days",events30,TEXT1,"events"]].map(([label,n,c,go])=>(
+              <div key={label} onClick={()=>setTab(go)} style={{...CARD,cursor:"pointer",padding:"14px 16px"}}>
+                <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontSize:30,fontWeight:800,color:c,lineHeight:1}}>{n}</div>
+                <div style={{fontSize:11,color:TEXT2,marginTop:6,letterSpacing:"0.06em",textTransform:"uppercase",fontWeight:600}}>{label}</div>
+              </div>
+            ))}
+          </div>
+
+          {isNewWorkspace&&(
+            <div style={{...CARD,marginBottom:20,borderLeft:"4px solid #4a6b4f"}}>
+              <div style={{fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:800,fontSize:15,color:TEXT1,marginBottom:10,textTransform:"uppercase",letterSpacing:"0.06em"}}>Start here</div>
+              {[["Add a social account","Pick where your posts go","content",()=>{setTab("content");setShowAccountManager(true);}],["Create a program or task","Organize the work behind your campaigns","tasks",()=>setTab("tasks")],["Schedule your first post","Drop it on the content calendar","content",()=>{setTab("content");}],["Invite your team","Add teammates from the Team tab","team",()=>setTab("team")]].map(([t,d,,go],i)=>(
+                <div key={t} onClick={go} style={{display:"flex",alignItems:"center",gap:12,padding:"10px 0",borderTop:i?`1px solid ${BORDER}`:"none",cursor:"pointer"}}>
+                  <div style={{width:24,height:24,borderRadius:"50%",background:"#4a6b4f",color:"#fff",fontSize:12,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>{i+1}</div>
+                  <div><div style={{fontSize:14,fontWeight:600,color:TEXT1}}>{t}</div><div style={{fontSize:12,color:TEXT2}}>{d}</div></div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr":"3fr 2fr",gap:16,alignItems:"start"}}>
+            <div style={{display:"flex",flexDirection:"column",gap:16}}>
+              <div style={CARD}>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
+                  <div style={HEAD}>My tasks</div>
+                  <button onClick={()=>setTab("tasks")} style={LINK}>All tasks →</button>
+                </div>
+                {myOpenTasks.length===0&&<div style={{fontSize:13,color:TEXT3,padding:"14px 0"}}>Nothing assigned to you. Nice.</div>}
+                {myOpenTasks.slice(0,7).map((t,i)=>{ const od=t.due_date&&t.due_date<todayStr; const sc=STATUS_COLORS[t.status]||STATUS_COLORS["Not Started"]; return (
+                  <div key={t.id} style={{display:"flex",alignItems:"center",gap:10,padding:"10px 0",borderTop:i?`1px solid ${BORDER}`:"none"}}>
+                    <button title="Mark complete" onClick={()=>completeMyTask(t)} style={{width:20,height:20,borderRadius:"50%",border:`2px solid ${BORDER2}`,background:"none",cursor:"pointer",flexShrink:0,padding:0}}/>
+                    <div onClick={()=>openEditItem("tasks",t)} style={{flex:1,minWidth:0,cursor:"pointer"}}>
+                      <div style={{fontSize:14,fontWeight:600,color:TEXT1,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{t.name}</div>
+                      <div style={{fontSize:11,color:od?"#c43030":TEXT2,fontWeight:od?700:400}}>{t.due_date?(od?"Overdue · ":"Due ")+fmtDay(t.due_date):"No due date"}{t.channel?` · ${t.channel}`:""}</div>
+                    </div>
+                    <span style={{fontSize:10,fontWeight:700,letterSpacing:"0.05em",textTransform:"uppercase",color:sc.text,background:sc.bg,border:`1px solid ${sc.border}`,borderRadius:4,padding:"3px 7px",whiteSpace:"nowrap"}}>{t.status}</span>
+                  </div>); })}
+                {myOpenTasks.length>7&&<div style={{fontSize:12,color:TEXT3,paddingTop:8}}>+ {myOpenTasks.length-7} more</div>}
+              </div>
+
+              <div style={CARD}>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
+                  <div style={HEAD}>Content, next 7 days</div>
+                  <button onClick={()=>setTab("content")} style={LINK}>Open calendar →</button>
+                </div>
+                {weekPosts.length===0&&<div style={{fontSize:13,color:TEXT3,padding:"14px 0"}}>No posts scheduled this week.</div>}
+                <div style={{display:"grid",gridTemplateColumns:isMobile?"1fr 1fr":"repeat(auto-fill,minmax(130px,1fr))",gap:10}}>
+                  {weekPosts.map(po=>{ const img=getCoverImage(po); const pc=PLATFORM_COLORS[po.platform]||TEXT3; return (
+                    <div key={po.id} onClick={()=>openEditPost(po)} style={{border:`1px solid ${BORDER}`,borderTop:`3px solid ${pc}`,borderRadius:8,overflow:"hidden",cursor:"pointer",background:BG}}>
+                      <div style={{height:84,background:SURFACE2,display:"flex",alignItems:"center",justifyContent:"center",color:TEXT3,fontSize:22}}>{img?<img src={img} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>:"📝"}</div>
+                      <div style={{padding:"7px 9px"}}>
+                        <div style={{fontSize:10,fontWeight:700,color:pc,textTransform:"uppercase",letterSpacing:"0.05em"}}>{po.platform} · {po.post_date===todayStr?"Today":fmtDay(po.post_date)}</div>
+                        <div style={{fontSize:12,color:TEXT1,marginTop:3,lineHeight:1.35,display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{po.caption||"No caption yet"}</div>
+                      </div>
+                    </div>); })}
+                </div>
+              </div>
+            </div>
+
+            <div style={{display:"flex",flexDirection:"column",gap:16}}>
+              <div style={CARD}>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
+                  <div style={HEAD}>Upcoming events</div>
+                  <button onClick={()=>setTab("events")} style={LINK}>All events →</button>
+                </div>
+                {upcomingEvents.length===0&&<div style={{fontSize:13,color:TEXT3,padding:"14px 0"}}>Nothing coming up.</div>}
+                {upcomingEvents.slice(0,5).map((ev,i)=>{ const c=getEventTypeColor(ev.event_type); return (
+                  <div key={ev.id} onClick={()=>openEditEvent(ev)} style={{display:"flex",gap:10,padding:"10px 0",borderTop:i?`1px solid ${BORDER}`:"none",cursor:"pointer"}}>
+                    <div style={{width:4,borderRadius:2,background:c,flexShrink:0}}/>
+                    <div style={{minWidth:0}}>
+                      <div style={{fontSize:14,fontWeight:600,color:TEXT1}}>{ev.title}</div>
+                      <div style={{fontSize:11,color:TEXT2}}>{fmtDay(ev.event_date)}{ev.end_date&&ev.end_date!==ev.event_date?` – ${fmtDay(ev.end_date)}`:""}{ev.location?` · ${ev.location}`:""}</div>
+                      {ev.event_type&&<div style={{fontSize:10,fontWeight:700,color:c,textTransform:"uppercase",letterSpacing:"0.05em",marginTop:2}}>{ev.event_type}</div>}
+                    </div>
+                  </div>); })}
+              </div>
+
+              <div style={CARD}>
+                <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
+                  <div style={HEAD}>Program progress</div>
+                  <button onClick={()=>setTab("tasks")} style={LINK}>Manage →</button>
+                </div>
+                {programs.length===0&&<div style={{fontSize:13,color:TEXT3,padding:"14px 0"}}>No programs yet.</div>}
+                {programs.map((pr,i)=>{ const pg=getProgramProgress(pr.id); const pct=pg?pg.pct:0; return (
+                  <div key={pr.id} style={{padding:"10px 0",borderTop:i?`1px solid ${BORDER}`:"none"}}>
+                    <div style={{display:"flex",justifyContent:"space-between",fontSize:13,color:TEXT1,fontWeight:600,marginBottom:6}}><span>{pr.name}</span><span style={{color:TEXT2,fontWeight:400}}>{pg?`${pg.done}/${pg.total}`:"no tasks"}</span></div>
+                    <div style={{height:6,background:SURFACE2,borderRadius:3,overflow:"hidden"}}><div style={{width:`${pct}%`,height:"100%",background:"#4a6b4f"}}/></div>
+                  </div>); })}
+              </div>
+            </div>
+          </div>
         </div>
       )}
 
@@ -1873,7 +1999,7 @@ function MainApp({currentUser,setCurrentUser,onLogout}){
         <div style={{position:"fixed",bottom:0,left:0,right:0,background:SURFACE,borderTop:`1px solid ${BORDER}`,display:"flex",zIndex:20}}>
           {tabs.map(([id,label])=>(
             <button key={id} onClick={()=>setTab(id)} style={{flex:1,background:"none",border:"none",borderTop:tab===id?`2px solid ${ORANGE}`:"2px solid transparent",color:tab===id?ORANGE:TEXT3,padding:"10px 4px 8px",cursor:"pointer",fontSize:11,fontFamily:"'Helvetica Neue',Helvetica,Arial,sans-serif",fontWeight:tab===id?500:400,display:"flex",flexDirection:"column",alignItems:"center",gap:2}}>
-              <span style={{fontSize:18}}>{id==="content"?"📅":id==="events"?"🗓️":id==="tasks"?"✅":"👥"}</span>{label}
+              <span style={{fontSize:18}}>{id==="home"?"🏠":id==="content"?"📅":id==="events"?"🗓️":id==="tasks"?"✅":"👥"}</span>{label}
             </button>
           ))}
         </div>
